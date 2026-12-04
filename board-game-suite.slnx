@@ -1,0 +1,9 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="console/console.vcxproj" />
+  <Project Path="core-logic/core-logic.vcxproj" />
+  <Project Path="windows-desktop/windows-desktop.vcxproj" />
+</Solution>
