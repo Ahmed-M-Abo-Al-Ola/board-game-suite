@@ -111,6 +111,7 @@
       <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(SolutionDir)core-logic</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -153,6 +154,11 @@
   <ItemGroup>
     <Image Include="small.ico" />
     <Image Include="windows-desktop.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\core-logic\core-logic.vcxproj">
+      <Project>{6292ef83-d3f1-4485-9ddc-484affa88459}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
