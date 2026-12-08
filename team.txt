@@ -5,20 +5,18 @@ ZIP_FILE:      A3_S43,S44_Part1_Andrew_20250882_20250883_20250885_20260963.zip
 
 ID1:           20250882
 NAME1:         Ahmed Mamdouh Abouelela Youssef
-FILES1:        src/common.h, src/common.cpp, src/main.cpp
+FILES1:        infinity.h, infinity.cpp, memory.h, memory.cpp, main.cpp, common.cpp
 
 ID2:           20250883
 NAME2:         Ammar Khaled Soliman Abdelhamid
-FILES2:        src/memory.h, src/memory.cpp
+FILES2:        infinity.h, infinity.cpp, memory.h, memory.cpp, common.h, common.cpp
 
 ID3:           20250885
 NAME3:         Moaaz Abdelmonem Eid Hanafy
-FILES3:        src/infinity.h, src/infinity.cpp
+FILES3:        infinity.h, infinity.cpp, memory.h, memory.cpp, common.cpp, TEAM.txt
 
 ID4:           20260963
 NAME4:         Mohamed Nasser Rady Ali
-FILES4:        [TODO]
+FILES4:        infinity.h, infinity.cpp, memory.h, memory.cpp, common.h, commmon.cpp
 
 GITHUB:        https://github.com/Ahmed-M-Abo-Al-Ola/board-game-suite
-VIDEO_DESIGN:  [TODO]
-VIDEO_GUI:     [TODO]

@@ -12,7 +12,7 @@ void play(std::shared_ptr<bgf::Board<char>> board, std::shared_ptr<bgf::UI<char>
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
-            << "   FCAI Board Games Menu\n"
+            << "       Board Game Suite\n"
             << "==============================\n"
             << "1. Infinity Tic-Tac-Toe\n"
             << "2. Memory Tic-Tac-Toe\n"
