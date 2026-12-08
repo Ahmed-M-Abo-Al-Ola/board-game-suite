@@ -1,6 +1,6 @@
 #include "common.h"
-#include "Memory.h"
 #include "memory.h"
+#include "infinity.h"
 #include <memory>
 
 void play(std::shared_ptr<bgf::Board<char>> board, std::shared_ptr<bgf::UI<char>> ui) {
@@ -29,7 +29,7 @@ int main() {
 
         switch (choice) {
         case 0:  return 0;
-        case 1: std::cout << "You chose Infinity Tic-Tac-Toe\n"; break;
+        case 1: play(std::make_shared<InfinityBoard>(), std::make_shared<GridUI>('X', 'O')); break;
         case 2: play(std::make_shared<MemoryBoard>(), std::make_shared<GridUI>('X', 'O')); break;
         default: std::cout << "Invalid choice. Try again.\n"; break;
         }

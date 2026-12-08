@@ -3,7 +3,6 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="console/console.vcxproj" />
-  <Project Path="core-logic/core-logic.vcxproj" />
-  <Project Path="windows-desktop/windows-desktop.vcxproj" />
+  <Project Path="src/board-games.vcxproj" Id="4c33f091-8cd5-46f7-8fb4-32780ca53cf2" />
+  <Project Path="gui/windows-desktop.vcxproj" Id="d53866e7-2c5f-44c3-aeff-7cbba27c4e93" />
 </Solution>
