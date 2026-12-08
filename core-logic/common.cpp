@@ -45,3 +45,10 @@ std::vector<bgf::Move<char>> PlacementBoard::get_valid_moves(char symbol) const 
 			if (board[r][c] == BLANK) moves.emplace_back(r, c, symbol);
 	return moves;
 }
+
+bool PlacementBoard::is_full() const {
+	for (int r = 0; r < rows; r++)
+		for (int c = 0; c < columns; c++)
+			if (board[r][c] == BLANK) return false;
+	return true;
+}
