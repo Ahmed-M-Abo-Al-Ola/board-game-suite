@@ -24,11 +24,17 @@
     <ClInclude Include="Resource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="XO_Game.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="windows-desktop.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="XO_Game.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="windows-desktop.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
