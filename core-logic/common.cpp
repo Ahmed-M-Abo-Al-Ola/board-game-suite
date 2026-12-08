@@ -1,4 +1,6 @@
 #include "common.h"
+#include <string>
+#include <vector>
 
 int count_runs(const Grid& g, char sym, int len, int d) {
 	int total = 0, ROWS = g.size(), COLS = g[0].size();
@@ -63,4 +65,28 @@ void GridUI::discard_input() {
 	if (std::cin.eof()) std::exit(0);
 	std::cin.clear();
 	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
+
+std::array<std::shared_ptr<bgf::Player<char>>, 2> GridUI::setup_players() {
+	std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
+	char symbols[2] = { sym1, sym2 };
+	
+	for (int i = 0; i < 2; i++) {
+		char sym = symbols[i];
+		std::string label = "Player " + sym;
+		std::string name = prompt_player_name(label);
+		bgf::PlayerType type = prompt_player_type(label);
+
+		if (type == bgf::PlayerType::AI) {
+			display_message("This game has no smart AI. Using a random player.");
+			type = bgf::PlayerType::RANDOM;
+		}
+
+		if (type == bgf::PlayerType::RANDOM)
+			players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, sym);
+		else
+			players[i] = std::make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
+	}
+	return players;
 }
