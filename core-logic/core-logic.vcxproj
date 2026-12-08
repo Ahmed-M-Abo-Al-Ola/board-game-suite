@@ -141,9 +141,11 @@
   <ItemGroup>
     <ClInclude Include="BoardGame_Framework.h" />
     <ClInclude Include="XO_Game.h" />
+    <ClInclude Include="infinity.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="XO_Game.cpp" />
+    <ClCompile Include="infinity.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
