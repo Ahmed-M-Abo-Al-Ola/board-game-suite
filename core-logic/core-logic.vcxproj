@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{6292ef83-d3f1-4485-9ddc-484affa88459}</ProjectGuid>
+    <ProjectGuid>{EE647CE6-F50B-1377-3334-71ACD0797000}</ProjectGuid>
     <RootNamespace>corelogic</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>

@@ -21,7 +21,7 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{4c33f091-8cd5-46f7-8fb4-32780ca53cf2}</ProjectGuid>
+    <ProjectGuid>{7E24307B-CDA3-C353-5AA2-FC967F297DE5}</ProjectGuid>
     <RootNamespace>console</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
