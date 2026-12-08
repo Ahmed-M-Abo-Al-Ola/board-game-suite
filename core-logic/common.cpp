@@ -19,15 +19,18 @@ int count_runs(const Grid& g, char sym, int len, int d) {
 	return total;
 }
 
+
 int count_runs(const Grid& g, char sym, int len) {
 	int total = 0;
 	for (int d = 0; d < 4; d++) total += count_runs(g, sym, len, d);
 	return total;
 }
 
+
 bool has_runs(const Grid& g, char sym, int len) { 
 	return count_runs(g, sym, len) > 0; 
 }
+
 
 bool PlacementBoard::update_board(const bgf::Move<char>& move) {
 	int x = move.get_x();
@@ -38,6 +41,7 @@ bool PlacementBoard::update_board(const bgf::Move<char>& move) {
 	return true;
 }
 
+
 std::vector<bgf::Move<char>> PlacementBoard::get_valid_moves(char symbol) const {
 	std::vector<bgf::Move<char>> moves = {};
 	for (int r = 0; r < rows; r++)
@@ -46,9 +50,17 @@ std::vector<bgf::Move<char>> PlacementBoard::get_valid_moves(char symbol) const 
 	return moves;
 }
 
+
 bool PlacementBoard::is_full() const {
 	for (int r = 0; r < rows; r++)
 		for (int c = 0; c < columns; c++)
 			if (board[r][c] == BLANK) return false;
 	return true;
+}
+
+
+void GridUI::discard_input() {
+	if (std::cin.eof()) std::exit(0);
+	std::cin.clear();
+	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 }
