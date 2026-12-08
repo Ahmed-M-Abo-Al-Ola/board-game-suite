@@ -24,3 +24,7 @@ int count_runs(const Grid& g, char sym, int len) {
 	for (int d = 0; d < 4; d++) total += count_runs(g, sym, len, d);
 	return total;
 }
+
+bool has_runs(const Grid& g, char sym, int len) { 
+	return count_runs(g, sym, len) > 0; 
+}
