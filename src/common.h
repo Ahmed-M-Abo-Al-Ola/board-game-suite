@@ -13,7 +13,7 @@ const int DIRS[4][2] = { { 0, 1 },{ 1, 0 },{ 1, 1 },{ 1, -1 } };
 
 int count_runs(const Grid& g, char sym, int len, int d);
 int count_runs(const Grid& g, char sym, int len);
-bool has_runs(const Grid& g, char sym, int len);
+bool has_run(const Grid& g, char sym, int len);
 
 
 class PlacementBoard : public bgf::Board<char> {
@@ -31,7 +31,7 @@ protected:
 	void discard_input();
 
 public:
-	GridUI(char sym1, char sym2) : bgf::ConsoleUI<char>(1), sym1(sym1), sym2(sym2) {}
+	GridUI(char sym1, char sym2) : bgf::ConsoleUI<char>(3), sym1(sym1), sym2(sym2) {}
 	std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
 	std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 };
