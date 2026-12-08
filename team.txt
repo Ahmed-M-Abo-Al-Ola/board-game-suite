@@ -17,6 +17,6 @@ FILES3:        infinity.h, infinity.cpp, memory.h, memory.cpp, common.cpp, TEAM.
 
 ID4:           20260963
 NAME4:         Mohamed Nasser Rady Ali
-FILES4:        infinity.h, infinity.cpp, memory.h, memory.cpp, common.h, commmon.cpp
+FILES4:        infinity.h, infinity.cpp, memory.h, memory.cpp, common.h, common.cpp
 
 GITHUB:        https://github.com/Ahmed-M-Abo-Al-Ola/board-game-suite
