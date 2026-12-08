@@ -1,6 +1,10 @@
 #include "common.h"
 #include <string>
 #include <vector>
+#include <array>
+#include <optional>
+#include <limits>
+
 
 int count_runs(const Grid& g, char sym, int len, int d) {
 	int total = 0, ROWS = g.size(), COLS = g[0].size();
@@ -89,4 +93,16 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> GridUI::setup_players() {
 			players[i] = std::make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
 	}
 	return players;
+}
+
+
+std::optional<bgf::Move<char>> GridUI::get_human_move(const bgf::Player<char>& player) {
+	int x, y;
+	std::cout << player.get_name() << " (" << player.get_symbol() << "), enter row and column: ";
+	if (!(std::cin >> x >> y)) {
+		discard_input();
+		return std::nullopt;
+	}
+	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+	return bgf::Move<char>(x, y, player.get_symbol());
 }
