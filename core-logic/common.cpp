@@ -33,7 +33,7 @@ int count_runs(const Grid& g, char sym, int len) {
 }
 
 
-bool has_runs(const Grid& g, char sym, int len) { 
+bool has_run(const Grid& g, char sym, int len) { 
 	return count_runs(g, sym, len) > 0; 
 }
 
@@ -78,7 +78,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> GridUI::setup_players() {
 	
 	for (int i = 0; i < 2; i++) {
 		char sym = symbols[i];
-		std::string label = "Player " + sym;
+		std::string label = std::string("Player ") + sym;
 		std::string name = prompt_player_name(label);
 		bgf::PlayerType type = prompt_player_type(label);
 
