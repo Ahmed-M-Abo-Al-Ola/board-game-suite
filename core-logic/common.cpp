@@ -1,0 +1,26 @@
+#include "common.h"
+
+int count_runs(const Grid& g, char sym, int len, int d) {
+	int total = 0, ROWS = g.size(), COLS = g[0].size();
+	for (int r = 0; r < ROWS; r++) {
+		for (int c = 0; c < COLS; c++) {
+			bool all_match = true;
+			for (int k = 0; k < len; k++) {
+				int r_cur = r + DIRS[d][0] * k;
+				int c_cur = c + DIRS[d][1] * k;
+				if (r_cur < 0 || r_cur >= ROWS || c_cur < 0 || c_cur >= COLS || g[r_cur][c_cur] != sym) {
+					all_match = false;
+					break;
+				}
+			}
+			if (all_match) total++;
+		}
+	}
+	return total;
+}
+
+int count_runs(const Grid& g, char sym, int len) {
+	int total = 0;
+	for (int d = 0; d < 4; d++) total += count_runs(g, sym, len, d);
+	return total;
+}
