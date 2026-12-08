@@ -37,3 +37,11 @@ bool PlacementBoard::update_board(const bgf::Move<char>& move) {
 	n_moves++;
 	return true;
 }
+
+std::vector<bgf::Move<char>> PlacementBoard::get_valid_moves(char symbol) const {
+	std::vector<bgf::Move<char>> moves = {};
+	for (int r = 0; r < rows; r++)
+		for (int c = 0; c < columns; c++)
+			if (board[r][c] == BLANK) moves.emplace_back(r, c, symbol);
+	return moves;
+}
