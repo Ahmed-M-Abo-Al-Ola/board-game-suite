@@ -28,3 +28,12 @@ int count_runs(const Grid& g, char sym, int len) {
 bool has_runs(const Grid& g, char sym, int len) { 
 	return count_runs(g, sym, len) > 0; 
 }
+
+bool PlacementBoard::update_board(const bgf::Move<char>& move) {
+	int x = move.get_x();
+	int y = move.get_y();
+	if (!in_bounds(x, y) || board[x][y] != BLANK) return false;
+	board[x][y] = move.get_symbol();
+	n_moves++;
+	return true;
+}
