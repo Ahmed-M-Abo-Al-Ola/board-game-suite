@@ -24,6 +24,7 @@
     <ProjectGuid>{1D23955B-36AE-30C7-128F-DDD4A231FE0A}</ProjectGuid>
     <RootNamespace>windowsdesktop</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>BoardGamesDesktop</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -113,7 +114,7 @@
       <PreprocessorDefinitions>_DEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>$(SolutionDir)CoreLogic</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)BoardGamesCore</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Windows</SubSystem>
@@ -161,7 +162,7 @@
     <Image Include="windows-desktop.ico" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\CoreLogic\CoreLogic.vcxproj">
+    <ProjectReference Include="..\BoardGamesCore\CoreLogic.vcxproj">
       <Project>{b302e227-641d-48b4-a7a2-6ba68ea13659}</Project>
     </ProjectReference>
   </ItemGroup>
