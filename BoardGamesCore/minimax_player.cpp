@@ -33,3 +33,20 @@ double MinimaxPlayer::_minimax(int cur_depth, bool is_maximizing, double alpha, 
 		return best_score;
 	}
 }
+
+
+std::optional<bgf::Move<char>> MinimaxPlayer::choose_move() {
+	double best_score = -std::numeric_limits<double>::infinity();
+	std::optional<bgf::Move<char>> best_move = std::nullopt;
+	auto legal_moves = sim_board.get_valid_moves(this->symbol);
+	for (const auto& move : legal_moves) {
+		sim_board.update_board(move);
+		double cur_score = _minimax();
+		sim_board.undo_move(move);
+		if (cur_score > best_score) {
+			best_score = cur_score;
+			best_move = move;
+		}
+	}
+	return best_move;
+}
