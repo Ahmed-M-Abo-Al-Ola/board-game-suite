@@ -39,3 +39,39 @@ bool SUSBoard::update_board(const bgf::Move<char>& move) {
 	n_moves++;
 	return true;
 }
+
+
+bool SUSBoard::game_is_over(const bgf::Player<char>& player) const {
+	return is_full();
+}
+
+
+bool SUSBoard::is_win(const bgf::Player<char>& player) const {
+	if (!game_is_over(player)) return false;
+	if (player.get_symbol() == 'S') {
+		return scores[0] > scores[1];
+	} else if (player.get_symbol() == 'U') {
+		return scores[1] > scores[0];
+	} else {
+		return false;
+	}
+}
+
+
+bool SUSBoard::is_lose(const bgf::Player<char>& player) const {
+	if (!game_is_over(player)) return false;
+	if (player.get_symbol() == 'S') {
+		return scores[0] < scores[1];
+	}
+	else if (player.get_symbol() == 'U') {
+		return scores[1] > scores[0];
+	}
+	else {
+		return false;
+	}
+}
+
+
+bool SUSBoard::is_draw(const bgf::Player<char>& player) const {
+	return game_is_over(player) && (scores[0] == scores[1]);
+}
