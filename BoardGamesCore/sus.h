@@ -3,10 +3,10 @@
 #include "BoardGame_Framework.h"
 #include <cstdint>
 
-class SUSBoard : PlacementBoard {
+class SUSBoard : public PlacementBoard {
 private:
 	std::array<int, 2> scores = {}; // {s, u}
-	bool _alternate(int x, int y, int d, int c) const;
+	int _alternate(int x, int y, int d, int c) const;
 	bool _has_sus(int x, int y, int d) const;
 	int _count_sus(int x, int y) const;
 
