@@ -5,7 +5,10 @@
 
 class SUSBoard : PlacementBoard {
 private:
-	uint8_t s_score = 0, u_score = 0;
+	int s_score = 0, u_score = 0;
+	bool _alternate(int x, int y, int d, int c) const;
+	bool _has_sus(int x, int y, int d) const;
+	int _count_sus(int x, int y) const;
 
 public:
 	SUSBoard();

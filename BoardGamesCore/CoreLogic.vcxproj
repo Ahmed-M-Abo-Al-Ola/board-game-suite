@@ -23,11 +23,13 @@
     <ClInclude Include="common.h" />
     <ClInclude Include="infinity.h" />
     <ClInclude Include="memory.h" />
+    <ClInclude Include="sus.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="common.cpp" />
     <ClCompile Include="infinity.cpp" />
     <ClCompile Include="memory.cpp" />
+    <ClCompile Include="sus.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
