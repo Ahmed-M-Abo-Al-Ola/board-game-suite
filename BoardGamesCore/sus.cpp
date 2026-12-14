@@ -29,3 +29,13 @@ int SUSBoard::_count_sus(int x, int y) const {
 
 
 SUSBoard::SUSBoard() : PlacementBoard(3, 3) {}
+
+
+bool SUSBoard::update_board(const bgf::Move<char>& move) {
+	int x = move.get_x(), y = move.get_y();
+	if (!in_bounds(x, y) || board[x][y] == BLANK) return false;
+	board[x][y] = move.get_symbol();
+	scores[n_moves & 2] += _count_sus(x, y);
+	n_moves++;
+	return true;
+}
