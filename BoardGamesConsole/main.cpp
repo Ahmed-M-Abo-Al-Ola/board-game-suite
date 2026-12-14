@@ -24,7 +24,7 @@ int main() {
             << "8.  Pyramid Tic-Tac-Toe\n"
             << "9.  Obstacles Tic-Tac-Toe\n"
             << "10. Infinity Tic-Tac-Toe\n"
-            << "11. Memory Tic-Tac-Toe"
+            << "11. Memory Tic-Tac-Toe\n"
             << "0.  Exit\n"
             << "Choose a game: ";
 
