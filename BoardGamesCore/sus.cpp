@@ -77,3 +77,24 @@ bool SUSBoard::is_lose(const bgf::Player<char>& player) const {
 bool SUSBoard::is_draw(const bgf::Player<char>& player) const {
 	return game_is_over(player) && (scores[0] == scores[1]);
 }
+
+
+bool SUSBoard::undo_move(const bgf::Move<char>& move) {
+	int x = move.get_x(), y = move.get_y();
+	char sym = move.get_symbol();
+	if (!in_bounds(x, y) || sym != board[x][y] || !(sym == 'S' || sym == 'U')) return false;
+	n_moves--;
+	scores[n_moves % 2] -= _count_sus(x, y);
+	board[x][y] = BLANK;
+	return true;
+}
+
+
+std::vector<bgf::Move<char>> SUSBoard::get_valid_moves(char symbol) const {
+	std::vector<bgf::Move<char>> legal_moves;
+	for (int x = 0; x < 3; x++) 
+		for (int y = 0; y < 3; y++) 
+			if (board[x][y] == BLANK) 
+				legal_moves.emplace_back(x, y, symbol);
+	return legal_moves;
+}
