@@ -98,3 +98,12 @@ std::vector<bgf::Move<char>> SUSBoard::get_valid_moves(char symbol) const {
 				legal_moves.emplace_back(x, y, symbol);
 	return legal_moves;
 }
+
+
+double SUSBoard::evaluate(char symbol) const {
+	bgf::Player<char> probe("probe", symbol, bgf::PlayerType::HUMAN);
+	if (is_win(probe)) return std::numeric_limits<double>::infinity();
+	if (is_lose(probe)) return -std::numeric_limits<double>::infinity();
+	if (is_draw(probe)) return 0;
+	return (symbol == 'S') ? scores[0] - scores[1] : scores[1] - scores[0];
+}

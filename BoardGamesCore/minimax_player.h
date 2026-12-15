@@ -15,5 +15,4 @@ private:
 public:
 	MinimaxPlayer(PlacementBoard& sim_board, int max_depth, std::string name, char symbol, char opp_symbol);
 	std::optional<bgf::Move<char>> choose_move() override;
-	virtual double evaluate() const = 0;
 };
