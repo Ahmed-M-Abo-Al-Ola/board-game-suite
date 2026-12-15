@@ -5,7 +5,8 @@ ObstaclesBoard::ObstaclesBoard() : PlacementBoard(6, 6), n_moves(0), n_blank(6*6
 
 bool ObstaclesBoard::update_board(const bgf::Move<char> &move) {
 	if (!PlacementBoard::update_board(move)) return false;
-	n_moves++;
+	n_moves++; 
+	n_blank--;
 
 	int obstacles = 0;
 	if (n_moves % 2 == 0) {
@@ -20,7 +21,8 @@ bool ObstaclesBoard::update_board(const bgf::Move<char> &move) {
 
 			if (board[random_x][random_y] == BLANK) {
 				board[random_x][random_y] = '#';
-				obstacles++;
+				obstacles++; 
+				n_blank--;
 			}
 		}
 	}
