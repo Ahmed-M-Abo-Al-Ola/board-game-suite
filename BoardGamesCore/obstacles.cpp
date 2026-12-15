@@ -1,4 +1,5 @@
 #include "obstacles.h"
+#include "common.h"
 #include <random>
 
 ObstaclesBoard::ObstaclesBoard() : PlacementBoard(6, 6), n_moves(0), n_blank(6*6) {}
@@ -28,6 +29,10 @@ bool ObstaclesBoard::update_board(const bgf::Move<char> &move) {
 	}
 
 	return true;
+}
+
+std::vector<bgf::Move<char>> ObstaclesBoard::get_valid_moves(char symbol) const {
+	return PlacementBoard::get_valid_moves(symbol);
 }
 
 bool ObstaclesBoard::is_win(const bgf::Player<char> &player) const {
