@@ -18,12 +18,13 @@ std::set<std::string> load_words() {
     }
     return words;
 }
+
 const std::set<std::string>& dictionary() {
     static const std::set<std::string> words = load_words();
     return words;
 }
 
-} 
+}
 
 WordBoard::WordBoard() : PlacementBoard(3, 3) {}
 
@@ -31,6 +32,15 @@ bool WordBoard::update_board(const bgf::Move<char>& move) {
     char letter = move.get_symbol();
     if (letter < 'A' || letter > 'Z') return false;
     return PlacementBoard::update_board(move);
+}
+
+bool WordBoard::undo_move(const bgf::Move<char>& move) {
+    int x = move.get_x();
+    int y = move.get_y();
+    if (!in_bounds(x, y) || board[x][y] == BLANK) return false;
+    board[x][y] = BLANK;
+    n_moves--;
+    return true;
 }
 
 std::vector<bgf::Move<char>> WordBoard::get_valid_moves(char symbol) const {
@@ -64,10 +74,45 @@ bool WordBoard::is_draw(const bgf::Player<char>& player) const {
 std::unique_ptr<bgf::Board<char>> WordBoard::clone() const {
     return std::make_unique<WordBoard>(*this);
 }
+namespace {
+const int AI_DEPTH = 3;
+}
+
+WordAI::WordAI(std::string name, char symbol, char opponent, int depth, bool moves_first)
+    : MinimaxPlayer(name, symbol, depth, opponent), moves_first(moves_first) {}
+
+double WordAI::evaluate(bgf::Board<char>& sim_board) const {
+    if (!sim_board.is_win(*this)) return 0;   // no word (yet): neutral
+    bool first_moved_last = (sim_board.get_n_moves() % 2 == 1);
+    bool i_moved_last = (first_moved_last == moves_first);
+    return i_moved_last ? 100 : -100;
+}
+
 
 WordUI::WordUI() : GridUI('1', '2') {
     if (dictionary().empty())
         display_message("dic.txt not found: no word can win. Run the program from the folder that holds dic.txt.");
+}
+
+std::array<std::shared_ptr<bgf::Player<char>>, 2> WordUI::setup_players() {
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
+    char symbols[2] = { sym1, sym2 };
+
+    for (int i = 0; i < 2; i++) {
+        char mine = symbols[i];
+        char theirs = symbols[1 - i];
+        std::string label = std::string("Player ") + mine;
+        std::string name = prompt_player_name(label);
+        bgf::PlayerType type = prompt_player_type(label);
+
+        if (type == bgf::PlayerType::AI)
+            players[i] = std::make_shared<WordAI>(name, mine, theirs, AI_DEPTH, i == 0);
+        else if (type == bgf::PlayerType::RANDOM)
+            players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, mine);
+        else
+            players[i] = std::make_shared<bgf::Player<char>>(name, mine, bgf::PlayerType::HUMAN);
+    }
+    return players;
 }
 
 std::optional<bgf::Move<char>> WordUI::get_human_move(const bgf::Player<char>& player) {
