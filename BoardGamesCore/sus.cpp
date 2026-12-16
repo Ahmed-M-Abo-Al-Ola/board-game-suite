@@ -18,7 +18,16 @@ int SUSBoard::_alternate(int x, int y, int d, int c) const {
 
 
 bool SUSBoard::_has_sus(int x, int y, int d) const {
-	return _alternate(x, y, d, 1) + _alternate(x, y, d, -1) == 2;
+	int fwd = _alternate(x, y, d, 1);
+	int bwd = _alternate(x, y, d, -1);
+
+	if (board[x][y] == 'U') {
+		return fwd == 1 && bwd == 1;
+	}
+	if (board[x][y] == 'S') {
+		return (fwd == 2 && bwd == 0) || (bwd == 2 && fwd == 0);
+	}
+	return false;
 }
 
 
@@ -133,14 +142,14 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> SUSUI::setup_players() {
 
 double SUSMinimaxPlayer::evaluate(bgf::Board<char>& sim_board) const {
 	if (this->symbol == 'S') {
-		if (sim_board.is_win(*this)) return std::numeric_limits<double>::infinity();
-		if (sim_board.is_lose(*this)) return -std::numeric_limits<double>::infinity();
+		if (sim_board.is_win(*this)) return 100000;
+		if (sim_board.is_lose(*this)) return -100000;
 		if (sim_board.is_draw(*this)) return 0;
 		auto scores = dynamic_cast<SUSBoard&>(sim_board).get_scores();
 		return scores[0] - scores[1];
 	} else {
-		if (sim_board.is_win(*this)) return std::numeric_limits<double>::infinity();
-		if (sim_board.is_lose(*this)) return -std::numeric_limits<double>::infinity();
+		if (sim_board.is_win(*this)) return 100000;
+		if (sim_board.is_lose(*this)) return -100000;
 		if (sim_board.is_draw(*this)) return 0;
 		auto scores = dynamic_cast<SUSBoard&>(sim_board).get_scores();
 		return scores[1] - scores[0];
