@@ -61,6 +61,48 @@ bool FourByFourBoard::is_draw(const bgf::Player<char>& player) const {
 	return !is_win(player) && get_valid_moves(other).empty();
 }
 
+bool FourByFourBoard::undo_move(const bgf::Move<char>& move) {
+	if (!move.has_origin()) return false;
+	int origin_x = move.get_origin()->first;
+	int origin_y = move.get_origin()->second;
+	int x = move.get_x();
+	int y = move.get_y();
+	if (!in_bounds(origin_x, origin_y) || !in_bounds(x, y)) return false;
+	if (board[x][y] != move.get_symbol() || board[origin_x][origin_y] != BLANK) return false;
+	board[origin_x][origin_y] = move.get_symbol();
+	board[x][y] = BLANK;
+	n_moves--;
+	return true;
+}
+
+std::unique_ptr<bgf::Board<char>> FourByFourBoard::clone() const {
+	return std::make_unique<FourByFourBoard>(*this);
+}
+
+double FourByFourAI::evaluate(bgf::Board<char>& sim_board) const {
+	const Grid& g = sim_board.get_board_matrix();
+	if (has_run(g, symbol, 3)) return 1000;
+	if (has_run(g, opponent, 3)) return -1000;
+	return count_runs(g, symbol, 2) - count_runs(g, opponent, 2);
+}
+
+std::array<std::shared_ptr<bgf::Player<char>>, 2> FourByFourUI::setup_players() {
+	std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
+	char symbols[2] = { sym1, sym2 };
+	for (int i = 0; i < 2; i++) {
+		std::string label = std::string("Player ") + symbols[i];
+		std::string name = prompt_player_name(label);
+		bgf::PlayerType type = prompt_player_type(label);
+		if (type == bgf::PlayerType::AI)
+			players[i] = std::make_shared<FourByFourAI>(name, symbols[i], symbols[1 - i], 4);
+		else if (type == bgf::PlayerType::RANDOM)
+			players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, symbols[i]);
+		else
+			players[i] = std::make_shared<bgf::Player<char>>(name, symbols[i], bgf::PlayerType::HUMAN);
+	}
+	return players;
+}
+
 std::optional<bgf::Move<char>> FourByFourUI::get_human_move(const bgf::Player<char>& player) {
 	int fx, fy, x, y;
 	std::cout << player.get_name() << " (" << player.get_symbol() << "), enter from row and column, then to row and column: ";
