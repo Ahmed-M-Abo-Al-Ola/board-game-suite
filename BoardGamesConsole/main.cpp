@@ -4,6 +4,31 @@
 #include "four_in_a_row.h"
 #include <memory>
 
+template <class AI>
+class SmartGridUI : public GridUI {
+    int depth;
+
+public:
+    SmartGridUI(int depth) : GridUI('X', 'O'), depth(depth) {}
+
+    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override {
+        std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
+        char symbols[2] = { sym1, sym2 };
+        for (int i = 0; i < 2; i++) {
+            std::string label = std::string("Player ") + symbols[i];
+            std::string name = prompt_player_name(label);
+            bgf::PlayerType type = prompt_player_type(label);
+            if (type == bgf::PlayerType::AI)
+                players[i] = std::make_shared<AI>(name, symbols[i], symbols[1 - i], depth);
+            else if (type == bgf::PlayerType::RANDOM)
+                players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, symbols[i]);
+            else
+                players[i] = std::make_shared<bgf::Player<char>>(name, symbols[i], bgf::PlayerType::HUMAN);
+        }
+        return players;
+    }
+};
+
 void play(std::shared_ptr<bgf::Board<char>> board, std::shared_ptr<bgf::UI<char>> ui) {
     auto players = ui->setup_players();
     bgf::GameEngine<char> game(board, players, ui);
