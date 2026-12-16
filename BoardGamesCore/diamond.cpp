@@ -25,39 +25,13 @@ bool DiamondBoard::is_draw(const bgf::Player<char>& player) const {
 }
 
 
-bool DiamondBoard::undo_move(const bgf::Move<char>& move) {
-	int x = move.get_x(), y = move.get_y();
-	char sym = move.get_symbol();
-	if (!in_bounds(x, y) || sym == BLANK || sym == WALL || board[x][y] != sym) return false;
-	board[x][y] = BLANK;
-	n_moves--;
-	return true;
-}
-
-
 std::unique_ptr<bgf::Board<char>> DiamondBoard::clone() const {
 	return std::make_unique<DiamondBoard>(*this);
 }
 
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> DiamondUI::setup_players() {
-	std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
-	char symbols[2] = { sym1, sym2 };
-
-	for (int i = 0; i < 2; i++) {
-		char sym = symbols[i];
-		std::string label = std::string("Player ") + sym;
-		std::string name = prompt_player_name(label);
-		bgf::PlayerType type = prompt_player_type(label);
-
-		if (type == bgf::PlayerType::AI)
-			players[i] = std::make_shared<DiamondMinimaxPlayer>(name, sym, symbols[1 - i]);
-		else if (type == bgf::PlayerType::RANDOM)
-			players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, sym);
-		else
-			players[i] = std::make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
-	}
-	return players;
+std::shared_ptr<bgf::Player<char>> DiamondUI::make_ai(const std::string& name, char symbol, char opponent) const {
+	return std::make_shared<DiamondMinimaxPlayer>(name, symbol, opponent);
 }
 
 

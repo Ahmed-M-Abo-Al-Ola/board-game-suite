@@ -1,16 +1,16 @@
 #include "four_in_a_row.h"
+#include <cstdint>
+#include <iostream>
+#include <limits>
 
 
 bool FourInARowBoard::_is_full_col(int y) const {
-	for (int x = 0; x < 6; x++)
-		if (board[x][y] == BLANK)
-			return false;
-	return true;
+	return board[0][y] != BLANK;
 }
 
 
 int FourInARowBoard::_get_x_from_y(int y) const {
-	for (int x = 5; x >= 0; x--)
+	for (int x = rows - 1; x >= 0; x--)
 		if (board[x][y] == BLANK)
 			return x;
 	return -1;
@@ -18,9 +18,9 @@ int FourInARowBoard::_get_x_from_y(int y) const {
 
 
 bool FourInARowBoard::update_board(const bgf::Move<char>& move) {
-	int y = move.get_y(), x = _get_x_from_y(y);
-	if (!in_bounds(x, y) || _is_full_col(y)) return false;
-	board[x][y] = move.get_symbol();
+	int y = move.get_y();
+	if (y < 0 || y >= columns || _is_full_col(y)) return false;
+	board[_get_x_from_y(y)][y] = move.get_symbol();
 	n_moves++;
 	return true;
 }
@@ -43,21 +43,24 @@ bool FourInARowBoard::is_draw(const bgf::Player<char>& player) const {
 }
 
 
-bool FourInARowBoard::game_is_over(const bgf::Player<char>& player) const {
-	if (has_run(board, player.get_symbol(), 4)) return true;
-	char sym = (player.get_symbol() == 'X') ? 'O' : 'X';
-	if (has_run(board, sym, 4)) return true;
-	return is_full();
-}
-
-
 bool FourInARowBoard::undo_move(const bgf::Move<char>& move) {
-	int y = move.get_y(), x = _get_x_from_y(y) + 1; 
+	int y = move.get_y();
+	if (y < 0 || y >= columns) return false;
+	int x = _get_x_from_y(y) + 1;
 	char sym = move.get_symbol();
 	if (!in_bounds(x, y) || sym != board[x][y] || !(sym == 'X' || sym == 'O')) return false;
 	board[x][y] = BLANK;
 	n_moves--;
 	return true;
+}
+
+
+std::vector<bgf::Move<char>> FourInARowBoard::get_valid_moves(char symbol) const {
+	std::vector<bgf::Move<char>> moves;
+	for (int y = 0; y < columns; y++)
+		if (!_is_full_col(y))
+			moves.emplace_back(_get_x_from_y(y), y, symbol);
+	return moves;
 }
 
 
@@ -78,24 +81,8 @@ std::optional<bgf::Move<char>> FourInARowUI::get_human_move(const bgf::Player<ch
 }
 
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> FourInARowUI::setup_players() {
-	std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
-	char symbols[2] = { sym1, sym2 };
-
-	for (int i = 0; i < 2; i++) {
-		char sym = symbols[i];
-		std::string label = std::string("Player ") + sym;
-		std::string name = prompt_player_name(label);
-		bgf::PlayerType type = prompt_player_type(label);
-
-		if (type == bgf::PlayerType::AI)
-			players[i] = std::make_shared<FourInARowMinimaxPlayer>(name, sym, 6, symbols[1 - i]);
-		else if (type == bgf::PlayerType::RANDOM)
-			players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, sym);
-		else
-			players[i] = std::make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
-	}
-	return players;
+std::shared_ptr<bgf::Player<char>> FourInARowUI::make_ai(const std::string& name, char symbol, char opponent) const {
+	return std::make_shared<FourInARowMinimaxPlayer>(name, symbol, opponent);
 }
 
 

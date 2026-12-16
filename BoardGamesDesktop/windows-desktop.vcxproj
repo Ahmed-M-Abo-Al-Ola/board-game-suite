@@ -144,10 +144,8 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="framework.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="windows-desktop.h" />
     <ClInclude Include="games.h" />
   </ItemGroup>
   <ItemGroup>
@@ -155,6 +153,8 @@
     <ClCompile Include="windows-desktop.cpp" />
     <ClCompile Include="..\BoardGamesCore\common.cpp" />
     <ClCompile Include="..\BoardGamesCore\minimax_player.cpp" />
+    <ClCompile Include="..\BoardGamesCore\sus.cpp" />
+    <ClCompile Include="..\BoardGamesCore\four_in_a_row.cpp" />
     <ClCompile Include="..\BoardGamesCore\misere.cpp" />
     <ClCompile Include="..\BoardGamesCore\diamond.cpp" />
     <ClCompile Include="..\BoardGamesCore\5x5.cpp" />

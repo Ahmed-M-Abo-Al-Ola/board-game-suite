@@ -1,23 +1,32 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="common.cpp" />
-    <ClCompile Include="infinity.cpp" />
-    <ClCompile Include="memory.cpp" />
-    <ClCompile Include="minimax_player.cpp" />
-    <ClCompile Include="sus.cpp" />
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BoardGame_Framework.h" />
-    <ClInclude Include="common.h" />
-    <ClInclude Include="infinity.h" />
-    <ClInclude Include="memory.h" />
-    <ClInclude Include="sus.h" />
-    <ClInclude Include="minimax_player.h" />
     <ClInclude Include="BoardGame_Framework.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="4x4.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="5x5.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="common.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="diamond.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="four_in_a_row.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="infinity.h">
@@ -29,12 +38,36 @@
     <ClInclude Include="minimax_player.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="four_in_a_row.h">
+    <ClInclude Include="misere.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="obstacles.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="pyramid.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="sus.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="word.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="4x4.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="5x5.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="common.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="diamond.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="four_in_a_row.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="infinity.cpp">
@@ -46,7 +79,19 @@
     <ClCompile Include="minimax_player.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="four_in_a_row.cpp">
+    <ClCompile Include="misere.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="obstacles.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="pyramid.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="sus.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="word.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

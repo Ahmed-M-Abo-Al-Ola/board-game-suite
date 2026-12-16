@@ -1,5 +1,4 @@
 #include "4x4.h"
-#include "common.h"
 #include <cstdlib>
 #include <iostream>
 #include <limits>
@@ -82,25 +81,12 @@ std::unique_ptr<bgf::Board<char>> FourByFourBoard::clone() const {
 double FourByFourAI::evaluate(bgf::Board<char>& sim_board) const {
 	const Grid& g = sim_board.get_board_matrix();
 	if (has_run(g, symbol, 3)) return 1000;
-	if (has_run(g, opponent, 3)) return -1000;
-	return count_runs(g, symbol, 2) - count_runs(g, opponent, 2);
+	if (has_run(g, opponent.get_symbol(), 3)) return -1000;
+	return count_runs(g, symbol, 2) - count_runs(g, opponent.get_symbol(), 2);
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> FourByFourUI::setup_players() {
-	std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
-	char symbols[2] = { sym1, sym2 };
-	for (int i = 0; i < 2; i++) {
-		std::string label = std::string("Player ") + symbols[i];
-		std::string name = prompt_player_name(label);
-		bgf::PlayerType type = prompt_player_type(label);
-		if (type == bgf::PlayerType::AI)
-			players[i] = std::make_shared<FourByFourAI>(name, symbols[i], symbols[1 - i], 4);
-		else if (type == bgf::PlayerType::RANDOM)
-			players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, symbols[i]);
-		else
-			players[i] = std::make_shared<bgf::Player<char>>(name, symbols[i], bgf::PlayerType::HUMAN);
-	}
-	return players;
+std::shared_ptr<bgf::Player<char>> FourByFourUI::make_ai(const std::string& name, char symbol, char opponent) const {
+	return std::make_shared<FourByFourAI>(name, symbol, opponent);
 }
 
 std::optional<bgf::Move<char>> FourByFourUI::get_human_move(const bgf::Player<char>& player) {

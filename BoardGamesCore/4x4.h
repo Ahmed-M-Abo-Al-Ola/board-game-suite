@@ -1,5 +1,4 @@
 #pragma once
-#include "common.h"
 #include "minimax_player.h"
 
 class FourByFourBoard : public PlacementBoard {
@@ -15,18 +14,19 @@ public:
 
 class FourByFourAI : public MinimaxPlayer {
 private:
-	char opponent;
+	static const int AI_DEPTH = 4;
 
 public:
-	FourByFourAI(std::string name, char symbol, char opponent, int depth)
-		: MinimaxPlayer(name, symbol, depth, opponent), opponent(opponent) {}
+	FourByFourAI(std::string name, char symbol, char opp_symbol) : MinimaxPlayer(name, symbol, AI_DEPTH, opp_symbol) {}
 
 	double evaluate(bgf::Board<char>& sim_board) const override;
 };
 
 class FourByFourUI : public GridUI {
+protected:
+	std::shared_ptr<bgf::Player<char>> make_ai(const std::string& name, char symbol, char opponent) const override;
+
 public:
 	FourByFourUI() : GridUI('X', 'O') {}
-	std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
 	std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 };
