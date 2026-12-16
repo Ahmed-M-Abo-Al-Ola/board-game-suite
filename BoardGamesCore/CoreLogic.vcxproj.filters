@@ -29,25 +29,7 @@
     <ClInclude Include="minimax_player.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="4x4.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="5x5.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="word.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="misere.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="diamond.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="obstacles.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="pyramid.h">
+    <ClInclude Include="four_in_a_row.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -64,25 +46,7 @@
     <ClCompile Include="minimax_player.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="4x4.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="5x5.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="word.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="misere.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="diamond.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="obstacles.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="pyramid.cpp">
+    <ClCompile Include="four_in_a_row.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

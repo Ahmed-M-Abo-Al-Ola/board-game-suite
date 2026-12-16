@@ -2,13 +2,7 @@
 #include "memory.h"
 #include "sus.h"
 #include "infinity.h"
-#include "misere.h"
-#include "diamond.h"
-#include "5x5.h"
-#include "word.h"
-#include "4x4.h"
-#include "pyramid.h"
-#include "obstacles.h"
+#include "four_in_a_row.h"
 #include <memory>
 
 template <class AI>
