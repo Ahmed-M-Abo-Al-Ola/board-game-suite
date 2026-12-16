@@ -17,6 +17,6 @@ FILES3:        misere.h, misere.cpp, diamond.h, diamond.cpp, infinity.h, infinit
 
 ID4:           20260963
 NAME4:         Mohamed Nasser Rady Ali
-FILES4:        infinity.h, infinity.cpp, memory.h, memory.cpp, common.h, common.cpp
+FILES4:        infinity.h, infinity.cpp, memory.h, memory.cpp, obstacles.h, obstacles.cpp, common.h, common.cpp
 
 GITHUB:        https://github.com/Ahmed-M-Abo-Al-Ola/board-game-suite
