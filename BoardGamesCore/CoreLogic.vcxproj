@@ -25,6 +25,7 @@
     <ClInclude Include="common.h" />
     <ClInclude Include="infinity.h" />
     <ClInclude Include="memory.h" />
+    <ClInclude Include="sus.h" />
     <ClInclude Include="minimax_player.h" />
     <ClInclude Include="word.h" />
     <ClInclude Include="misere.h" />
@@ -39,6 +40,7 @@
     <ClCompile Include="infinity.cpp" />
     <ClCompile Include="memory.cpp" />
     <ClCompile Include="minimax_player.cpp" />
+    <ClCompile Include="sus.cpp" />
     <ClCompile Include="word.cpp" />
     <ClCompile Include="misere.cpp" />
     <ClCompile Include="diamond.cpp" />
