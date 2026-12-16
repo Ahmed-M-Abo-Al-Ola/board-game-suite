@@ -30,6 +30,9 @@
     <ClInclude Include="minimax_player.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="four_in_a_row.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="common.cpp">
@@ -42,6 +45,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="minimax_player.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="four_in_a_row.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

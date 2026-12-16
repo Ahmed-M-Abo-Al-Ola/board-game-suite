@@ -1,6 +1,7 @@
 #include "common.h"
 #include "memory.h"
 #include "infinity.h"
+#include "four_in_a_row.h"
 #include <memory>
 
 void play(std::shared_ptr<bgf::Board<char>> board, std::shared_ptr<bgf::UI<char>> ui) {
@@ -39,7 +40,7 @@ int main() {
         switch (choice) {
         case 0:  return 0;
         case 1: std::cout << "You chose SUS!"; break; // Put SUS logic here
-        case 2: std::cout << "You chose Four in a row!"; break; // Put Four in a row logic here
+        case 2: play(std::make_shared<FourInARowBoard>(), std::make_shared<GridUI>('X', 'O')); break; 
         case 3: std::cout << "You chose 5x5 Tic-Tac-Toe!"; break; // Put 5x5 Tic-Tac-Toe logic here
         case 4: std::cout << "You chose Word Tic-Tac-Toe!"; break; // Put Word Tic-Tac-Toe logic here
         case 5: std::cout << "You chose Misère Tic-Tac-Toe!"; break; // Put Misère Tic-Tac-Toe logic here
