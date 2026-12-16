@@ -40,7 +40,7 @@ int main() {
         switch (choice) {
         case 0:  return 0;
         case 1: std::cout << "You chose SUS!"; break; // Put SUS logic here
-        case 2: play(std::make_shared<FourInARowBoard>(), std::make_shared<GridUI>('X', 'O')); break; 
+        case 2: play(std::make_shared<FourInARowBoard>(), std::make_shared<FourInARowUI>('X', 'O')); break; 
         case 3: std::cout << "You chose 5x5 Tic-Tac-Toe!"; break; // Put 5x5 Tic-Tac-Toe logic here
         case 4: std::cout << "You chose Word Tic-Tac-Toe!"; break; // Put Word Tic-Tac-Toe logic here
         case 5: std::cout << "You chose Misère Tic-Tac-Toe!"; break; // Put Misère Tic-Tac-Toe logic here

@@ -1,26 +1,26 @@
 #include "four_in_a_row.h"
 
 
-bool FourInARowBoard::_is_full_col(int x) const {
-	for (int y = 0; y < 6; y++)
+bool FourInARowBoard::_is_full_col(int y) const {
+	for (int x = 0; x < 6; x++)
 		if (board[x][y] == BLANK)
 			return false;
 	return true;
 }
 
 
-int FourInARowBoard::_get_y_from_x(int x) const {
-	for (int y = 5; y >= 0; y--)
+int FourInARowBoard::_get_x_from_y(int y) const {
+	for (int x = 5; x >= 0; x--)
 		if (board[x][y] == BLANK)
-			return y;
+			return x;
 	return -1;
 }
 
 
 bool FourInARowBoard::update_board(const bgf::Move<char>& move) {
-	int x = move.get_x();
-	if (x >= 7 || x < 0 || _is_full_col(x)) return false;
-	board[x][_get_y_from_x(x)] = move.get_symbol();
+	int y = move.get_y(), x = _get_x_from_y(y);
+	if (!in_bounds(x, y) || _is_full_col(y)) return false;
+	board[x][y] = move.get_symbol();
 	n_moves++;
 	return true;
 }
@@ -52,7 +52,7 @@ bool FourInARowBoard::game_is_over(const bgf::Player<char>& player) const {
 
 
 bool FourInARowBoard::undo_move(const bgf::Move<char>& move) {
-	int x = move.get_x(), y = move.get_y();
+	int y = move.get_y(), x = _get_x_from_y(y) + 1; 
 	char sym = move.get_symbol();
 	if (!in_bounds(x, y) || sym != board[x][y] || !(sym == 'X' || sym == 'O')) return false;
 	board[x][y] = BLANK;
@@ -63,4 +63,16 @@ bool FourInARowBoard::undo_move(const bgf::Move<char>& move) {
 
 std::unique_ptr<bgf::Board<char>> FourInARowBoard::clone() const {
 	return std::make_unique<FourInARowBoard>(*this);
+}
+
+
+std::optional<bgf::Move<char>> FourInARowUI::get_human_move(const bgf::Player<char>& player) {
+	int y;
+	std::cout << player.get_name() << " (" << player.get_symbol() << "), enter column: ";
+	if (!(std::cin >> y)) {
+		discard_input();
+		return std::nullopt;
+	}
+	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+	return bgf::Move<char>(0, y, player.get_symbol());
 }
