@@ -1,7 +1,8 @@
 #include "common.h"
 #include "memory.h"
 #include "infinity.h"
-#include "obstacles.h"
+#include "misere.h"
+#include "diamond.h"
 #include <memory>
 
 void play(std::shared_ptr<bgf::Board<char>> board, std::shared_ptr<bgf::UI<char>> ui) {
@@ -43,11 +44,11 @@ int main() {
         case 2: std::cout << "You chose Four in a row!"; break; // Put Four in a row logic here
         case 3: std::cout << "You chose 5x5 Tic-Tac-Toe!"; break; // Put 5x5 Tic-Tac-Toe logic here
         case 4: std::cout << "You chose Word Tic-Tac-Toe!"; break; // Put Word Tic-Tac-Toe logic here
-        case 5: std::cout << "You chose Misère Tic-Tac-Toe!"; break; // Put Misère Tic-Tac-Toe logic here
-        case 6: std::cout << "You chose Diamond Tic-Tac-Toe!"; break; // Put Diamond Tic-Tac-Toe logic here
+        case 5: play(std::make_shared<MisereBoard>(), std::make_shared<MisereUI>('X', 'O')); break;
+        case 6: play(std::make_shared<DiamondBoard>(), std::make_shared<DiamondUI>('X', 'O')); break;
         case 7: std::cout << "You chose 4x4 Tic-Tac-Toe!"; break; // Put 4x4 Tic-Tac-Toe logic here
         case 8: std::cout << "You chose Pyramid Tic-Tac-Toe!"; break; // Put Pyramid Tic-Tac-Toe logic here
-        case 9: play(std::make_shared<ObstaclesBoard>(), std::make_shared<ObstaclesUI>()); break;
+        case 9: std::cout << "You chose Obstacles Tic-Tac-Toe!"; break; // Put Obstacles Tic-Tac-Toe logic here
         case 10: play(std::make_shared<InfinityBoard>(), std::make_shared<GridUI>('X', 'O')); break;
         case 11: play(std::make_shared<MemoryBoard>(), std::make_shared<GridUI>('X', 'O')); break;
         default: std::cout << "Invalid choice. Try again.\n"; break;
