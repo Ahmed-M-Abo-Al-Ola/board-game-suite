@@ -24,7 +24,7 @@ class FourInARowUI : public GridUI {
 public:
 	FourInARowUI(char sym1, char sym2) : GridUI(sym1, sym2) {}
 	std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
-	//std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+	std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
 };
 
 

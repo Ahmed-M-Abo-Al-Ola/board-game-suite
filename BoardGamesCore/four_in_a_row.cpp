@@ -78,6 +78,27 @@ std::optional<bgf::Move<char>> FourInARowUI::get_human_move(const bgf::Player<ch
 }
 
 
+std::array<std::shared_ptr<bgf::Player<char>>, 2> FourInARowUI::setup_players() {
+	std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
+	char symbols[2] = { sym1, sym2 };
+
+	for (int i = 0; i < 2; i++) {
+		char sym = symbols[i];
+		std::string label = std::string("Player ") + sym;
+		std::string name = prompt_player_name(label);
+		bgf::PlayerType type = prompt_player_type(label);
+
+		if (type == bgf::PlayerType::AI)
+			players[i] = std::make_shared<FourInARowMinimaxPlayer>(name, sym, 6, symbols[1 - i]);
+		else if (type == bgf::PlayerType::RANDOM)
+			players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, sym);
+		else
+			players[i] = std::make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
+	}
+	return players;
+}
+
+
 double FourInARowMinimaxPlayer::evaluate(bgf::Board<char>& sim_board) const {
 	if (sim_board.is_win(*this)) return std::numeric_limits<double>::infinity();
 	if (sim_board.is_lose(*this)) return -std::numeric_limits<double>::infinity();
