@@ -24,7 +24,8 @@ double MinimaxPlayer::_minimax(bgf::Board<char>& sim_board, int cur_depth, bool 
 			if (beta <= alpha) break;
 		}
 		return best_score;
-	} else {
+	}
+	else {
 		double best_score = std::numeric_limits<double>::infinity();
 		for (const auto& move : sim_board.get_valid_moves(opponent_symbol)) {
 			sim_board.update_board(move);
@@ -51,7 +52,7 @@ std::optional<bgf::Move<char>> MinimaxPlayer::choose_move() {
 		double cur_score = _minimax(*sim_board, 2, false, best_score);
 
 		sim_board->undo_move(move);
-		if (cur_score > best_score) {
+		if (!best_move || cur_score > best_score) {
 			best_score = cur_score;
 			best_move = move;
 		}
