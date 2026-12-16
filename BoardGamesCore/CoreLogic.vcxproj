@@ -29,6 +29,8 @@
     <ClInclude Include="word.h" />
     <ClInclude Include="misere.h" />
     <ClInclude Include="diamond.h" />
+    <ClInclude Include="obstacles.h" />
+    <ClInclude Include="pyramid.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="4x4.cpp" />
@@ -40,6 +42,8 @@
     <ClCompile Include="word.cpp" />
     <ClCompile Include="misere.cpp" />
     <ClCompile Include="diamond.cpp" />
+    <ClCompile Include="obstacles.cpp" />
+    <ClCompile Include="pyramid.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>

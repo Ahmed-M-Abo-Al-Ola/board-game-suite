@@ -37,10 +37,18 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="word.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="misere.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="diamond.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="obstacles.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="pyramid.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
@@ -64,10 +72,18 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="word.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="misere.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="diamond.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="obstacles.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="pyramid.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>

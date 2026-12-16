@@ -6,18 +6,14 @@ namespace {
 const int AI_DEPTH = 2;
 }
 
-ObstaclesBoard::ObstaclesBoard() : PlacementBoard(6, 6), n_moves(0), n_blank(6 * 6) {}
+ObstaclesBoard::ObstaclesBoard() : PlacementBoard(6, 6), n_blank(6 * 6) {}
 
 bool ObstaclesBoard::update_board(const bgf::Move<char>& move) {
 	if (!PlacementBoard::update_board(move)) return false;
-	n_moves++;
 	n_blank--;
 
 	int obstacles = 0;
 	if (spawning && n_moves % 2 == 0) {
-		// generate a random seed for obstacle (x,y)
-		std::random_device rd;
-		std::mt19937 gen(rd());
 		std::uniform_int_distribution<int> dist(0, 5);
 
 		while (obstacles != 2 && n_blank > 0) {
@@ -42,7 +38,6 @@ bool ObstaclesBoard::undo_move(const bgf::Move<char>& move) {
 	board[x][y] = BLANK;
 	n_moves--;
 	n_blank++;
-	bgf::Board<char>::n_moves--;
 	return true;
 }
 

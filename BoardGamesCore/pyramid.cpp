@@ -19,6 +19,18 @@ bool PyramidBoard::is_draw(const bgf::Player<char> &player) const {
   return is_full() && !is_win(player);
 }
 
+bool PyramidBoard::undo_move(const bgf::Move<char> &move) {
+	int x = move.get_x(), y = move.get_y();
+	if (!in_bounds(x, y) || move.get_symbol() == BLANK || board[x][y] != move.get_symbol()) return false;
+	board[x][y] = BLANK;
+	n_moves--;
+	return true;
+}
+
+std::unique_ptr<bgf::Board<char>> PyramidBoard::clone() const {
+	return std::make_unique<PyramidBoard>(*this);
+}
+
 double PyramidAI::evaluate(bgf::Board<char>& sim_board) const {
 	const Grid& g = sim_board.get_board_matrix();
 	if (has_run(g, symbol, 3)) return 1000;

@@ -1,5 +1,7 @@
 #include "4x4.h"
 #include "common.h"
+#include <cstdlib>
+#include <iostream>
 #include <limits>
 
 FourByFourBoard::FourByFourBoard() : PlacementBoard(4, 4) {
@@ -22,9 +24,9 @@ bool FourByFourBoard::update_board(const bgf::Move<char>& move) {
 	int x = move.get_x();
 	int y = move.get_y();
 
+	if (!in_bounds(origin_x, origin_y) || !in_bounds(x, y)) return false;
 	if (board[origin_x][origin_y] != move.get_symbol()) return false;
-	if (!in_bounds(x, y)) return false;
-	if (x != origin_x && y != origin_y) return false;
+	if (std::abs(x - origin_x) + std::abs(y - origin_y) != 1) return false;
 	if (board[x][y] != BLANK) return false;
 
 	if (!PlacementBoard::update_board(move)) return false;
@@ -34,8 +36,20 @@ bool FourByFourBoard::update_board(const bgf::Move<char>& move) {
 	return true;
 }
 
-// std::vector<bgf::Move<char>> FourByFourBoard::get_valid_moves(char symbol) const {
-// }
+std::vector<bgf::Move<char>> FourByFourBoard::get_valid_moves(char symbol) const {
+	std::vector<bgf::Move<char>> moves;
+	const int steps[4][2] = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
+	for (int r = 0; r < rows; r++)
+		for (int c = 0; c < columns; c++) {
+			if (board[r][c] != symbol) continue;
+			for (const auto& s : steps) {
+				int nr = r + s[0], nc = c + s[1];
+				if (in_bounds(nr, nc) && board[nr][nc] == BLANK)
+					moves.emplace_back(nr, nc, symbol, r, c);
+			}
+		}
+	return moves;
+}
 
 bool FourByFourBoard::is_win(const bgf::Player<char>& player) const {
 	return has_run(board, player.get_symbol(), 3);
@@ -43,5 +57,17 @@ bool FourByFourBoard::is_win(const bgf::Player<char>& player) const {
 
 bool FourByFourBoard::is_draw(const bgf::Player<char>& player) const {
 	// When get_valid_moves return empty vector
-	return false;
+	char other = player.get_symbol() == 'X' ? 'O' : 'X';
+	return !is_win(player) && get_valid_moves(other).empty();
+}
+
+std::optional<bgf::Move<char>> FourByFourUI::get_human_move(const bgf::Player<char>& player) {
+	int fx, fy, x, y;
+	std::cout << player.get_name() << " (" << player.get_symbol() << "), enter from row and column, then to row and column: ";
+	if (!(std::cin >> fx >> fy >> x >> y)) {
+		discard_input();
+		return std::nullopt;
+	}
+	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+	return bgf::Move<char>(x, y, player.get_symbol(), fx, fy);
 }

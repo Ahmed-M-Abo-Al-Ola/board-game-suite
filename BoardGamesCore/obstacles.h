@@ -1,11 +1,12 @@
 #pragma once
 #include "common.h"
 #include "minimax_player.h"
+#include <random>
 
 class ObstaclesBoard : public PlacementBoard {
 private:
-	int n_moves;
 	int n_blank;
+	std::mt19937 gen{ std::random_device{}() };
 	bool spawning = true;
 
 public:
