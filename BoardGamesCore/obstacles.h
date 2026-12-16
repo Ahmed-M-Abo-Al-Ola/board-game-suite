@@ -1,5 +1,4 @@
 #pragma once
-#include "common.h"
 #include "minimax_player.h"
 #include <random>
 
@@ -20,11 +19,17 @@ public:
 
 class ObstaclesAI : public MinimaxPlayer {
 private:
-	char opponent;
+	static const int AI_DEPTH = 3;
 
 public:
-	ObstaclesAI(std::string name, char symbol, char opponent, int depth)
-		: MinimaxPlayer(name, symbol, depth, opponent), opponent(opponent) {}
-
+	ObstaclesAI(std::string name, char symbol, char opp_symbol) : MinimaxPlayer(name, symbol, AI_DEPTH, opp_symbol) {}
 	double evaluate(bgf::Board<char>& sim_board) const override;
+};
+
+class ObstaclesUI : public GridUI {
+protected:
+	std::shared_ptr<bgf::Player<char>> make_ai(const std::string& name, char symbol, char opponent) const override;
+
+public:
+	ObstaclesUI() : GridUI('X', 'O') {}
 };

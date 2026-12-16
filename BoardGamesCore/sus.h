@@ -1,8 +1,5 @@
 #pragma once
-#include "common.h"
-#include "BoardGame_Framework.h"
 #include "minimax_player.h"
-#include <cstdint>
 
 class SUSBoard : public PlacementBoard {
 private:
@@ -19,21 +16,25 @@ public:
 	bool is_lose(const bgf::Player<char>& player) const override;
 	bool is_draw(const bgf::Player<char>& player) const override;
 	bool undo_move(const bgf::Move<char>& move) override;
-	std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 	std::unique_ptr<bgf::Board<char>> clone() const override;
-	std::array<int, 2> get_scores() const;
+	int get_score(char symbol) const;
 };
 
 
 class SUSUI : public GridUI {
+protected:
+	std::shared_ptr<bgf::Player<char>> make_ai(const std::string& name, char symbol, char opponent) const override;
+
 public:
-	SUSUI(char sym1, char sym2) : GridUI(sym1, sym2) {}
-	std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+	SUSUI() : GridUI('S', 'U') {}
 };
 
 
 class SUSMinimaxPlayer : public MinimaxPlayer {
+private:
+	static const int AI_DEPTH = 9;
+
 public:
-	SUSMinimaxPlayer(std::string name, char symbol, int max_depth, char opp_symbol) : MinimaxPlayer(name, symbol, max_depth, opp_symbol) {}
+	SUSMinimaxPlayer(std::string name, char symbol, char opp_symbol) : MinimaxPlayer(name, symbol, AI_DEPTH, opp_symbol) {}
 	double evaluate(bgf::Board<char>& sim_board) const override;
 };

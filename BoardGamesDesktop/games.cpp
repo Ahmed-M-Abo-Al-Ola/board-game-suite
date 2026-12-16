@@ -1,5 +1,6 @@
 #include "games.h"
-#include "common.h"
+#include "sus.h"
+#include "four_in_a_row.h"
 #include "misere.h"
 #include "diamond.h"
 #include "5x5.h"
@@ -18,12 +19,34 @@ std::function<BoardPtr()> board_of() {
 }
 
 template <typename P>
-std::function<PlayerPtr(const std::string&, int, char, char)> ai_of() {
-	return [](const std::string& name, int, char sym, char opp) { return std::make_shared<P>(name, sym, opp); };
+std::function<PlayerPtr(const std::string&, char, char)> ai_of() {
+	return [](const std::string& name, char sym, char opp) { return std::make_shared<P>(name, sym, opp); };
 }
 
 std::vector<GameInfo> make_games() {
 	std::vector<GameInfo> list;
+
+	GameInfo sus;
+	sus.name = L"SUS";
+	sus.rules = L"S and U fill the board. Most S-U-S lines wins.";
+	sus.symbols = { 'S', 'U' };
+	sus.input = Input::CELL;
+	sus.make_board = board_of<SUSBoard>();
+	sus.make_ai = ai_of<SUSMinimaxPlayer>();
+	sus.score = [](const bgf::Board<char>& b) {
+		const SUSBoard& board = static_cast<const SUSBoard&>(b);
+		return L"S-U-S   S: " + std::to_wstring(board.get_score('S')) + L"   U: " + std::to_wstring(board.get_score('U'));
+	};
+	list.push_back(sus);
+
+	GameInfo in_a_row;
+	in_a_row.name = L"Four in a row";
+	in_a_row.rules = L"Click a column to drop a mark. Four in a row wins.";
+	in_a_row.symbols = { 'X', 'O' };
+	in_a_row.input = Input::COLUMN;
+	in_a_row.make_board = board_of<FourInARowBoard>();
+	in_a_row.make_ai = ai_of<FourInARowMinimaxPlayer>();
+	list.push_back(in_a_row);
 
 	GameInfo misere;
 	misere.name = L"Mis\u00e8re Tic-Tac-Toe";
@@ -49,9 +72,7 @@ std::vector<GameInfo> make_games() {
 	five.symbols = { 'X', 'O' };
 	five.input = Input::CELL;
 	five.make_board = board_of<FiveByFiveBoard>();
-	five.make_ai = [](const std::string& name, int, char sym, char opp) {
-		return std::make_shared<FiveByFiveAI>(name, sym, opp, 3);
-	};
+	five.make_ai = ai_of<FiveByFiveAI>();
 	five.score = [](const bgf::Board<char>& b) {
 		const Grid& g = b.get_board_matrix();
 		return L"Lines   X: " + std::to_wstring(count_runs(g, 'X', 3)) + L"   O: " + std::to_wstring(count_runs(g, 'O', 3));
@@ -64,9 +85,7 @@ std::vector<GameInfo> make_games() {
 	word.symbols = { '1', '2' };
 	word.input = Input::LETTER;
 	word.make_board = board_of<WordBoard>();
-	word.make_ai = [](const std::string& name, int index, char sym, char opp) {
-		return std::make_shared<WordAI>(name, sym, opp, 3, index == 0);
-	};
+	word.make_ai = ai_of<WordAI>();
 	word.letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 	word.needs_file = "dic.txt";
 	list.push_back(word);
@@ -77,9 +96,7 @@ std::vector<GameInfo> make_games() {
 	four.symbols = { 'X', 'O' };
 	four.input = Input::FROM_TO;
 	four.make_board = board_of<FourByFourBoard>();
-	four.make_ai = [](const std::string& name, int, char sym, char opp) {
-		return std::make_shared<FourByFourAI>(name, sym, opp, 4);
-	};
+	four.make_ai = ai_of<FourByFourAI>();
 	list.push_back(four);
 
 	GameInfo pyramid;
@@ -88,9 +105,7 @@ std::vector<GameInfo> make_games() {
 	pyramid.symbols = { 'X', 'O' };
 	pyramid.input = Input::CELL;
 	pyramid.make_board = board_of<PyramidBoard>();
-	pyramid.make_ai = [](const std::string& name, int, char sym, char opp) {
-		return std::make_shared<PyramidAI>(name, sym, opp, 10);
-	};
+	pyramid.make_ai = ai_of<PyramidAI>();
 	list.push_back(pyramid);
 
 	GameInfo obstacles;
@@ -99,9 +114,7 @@ std::vector<GameInfo> make_games() {
 	obstacles.symbols = { 'X', 'O' };
 	obstacles.input = Input::CELL;
 	obstacles.make_board = board_of<ObstaclesBoard>();
-	obstacles.make_ai = [](const std::string& name, int, char sym, char opp) {
-		return std::make_shared<ObstaclesAI>(name, sym, opp, 3);
-	};
+	obstacles.make_ai = ai_of<ObstaclesAI>();
 	list.push_back(obstacles);
 
 	GameInfo infinity;

@@ -22,7 +22,7 @@ struct GameInfo {
 	std::array<char, 2> symbols;
 	Input input;
 	std::function<BoardPtr()> make_board;
-	std::function<PlayerPtr(const std::string& name, int index, char sym, char opp)> make_ai;
+	std::function<PlayerPtr(const std::string& name, char sym, char opp)> make_ai;
 	std::string letters;
 	std::string needs_file;
 	std::function<std::wstring(const bgf::Board<char>&)> score;

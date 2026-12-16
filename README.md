@@ -3,15 +3,18 @@
 FCAI board games built on `BoardGame_Framework.h` (CS213, Assignment 3).
 
 ```
-src/    all game code, one console app with the menu (main.cpp)
-gui/    Windows desktop GUI (bonus)
+BoardGamesCore/      all game code, built as a static library
+BoardGamesConsole/   console app with the menu (main.cpp)
+BoardGamesDesktop/   Windows desktop GUI (bonus)
 team.txt
 ```
 
 Open `board-game-suite.slnx` in Visual Studio, or build the console app with any C++20 compiler:
 
 ```
-g++ -std=c++20 src/*.cpp -o board-games
+g++ -std=c++20 -IBoardGamesCore BoardGamesConsole/main.cpp BoardGamesCore/*.cpp -o board-games
 ```
 
-The zip for each part holds `src/`, `team.txt` and the report PDF.
+Run it from a folder that holds `dic.txt` (Word Tic-Tac-Toe needs it).
+
+The zip holds the source code, `team.txt` and the report PDF.
