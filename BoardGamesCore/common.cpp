@@ -1,4 +1,5 @@
 #include "common.h"
+#include "minimax_player.h"
 #include <string>
 #include <vector>
 #include <array>

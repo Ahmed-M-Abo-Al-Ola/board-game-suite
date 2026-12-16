@@ -39,7 +39,7 @@ int main() {
 
         switch (choice) {
         case 0:  return 0;
-        case 1: play(std::make_shared<SUSBoard>(), std::make_shared<GridUI>('S', 'U')); break; 
+        case 1: play(std::make_shared<SUSBoard>(), std::make_shared<SUSUI>('S', 'U')); break; 
         case 2: std::cout << "You chose Four in a row!"; break; // Put Four in a row logic here
         case 3: std::cout << "You chose 5x5 Tic-Tac-Toe!"; break; // Put 5x5 Tic-Tac-Toe logic here
         case 4: std::cout << "You chose Word Tic-Tac-Toe!"; break; // Put Word Tic-Tac-Toe logic here

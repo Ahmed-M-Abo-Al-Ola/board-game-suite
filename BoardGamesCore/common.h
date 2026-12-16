@@ -22,7 +22,6 @@ public:
 	bool update_board(const bgf::Move<char>& move) override;
 	std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 	bool is_full() const;
-	virtual double evaluate(char symbol) const = 0;
 };
 
 

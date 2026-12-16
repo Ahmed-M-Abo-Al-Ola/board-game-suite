@@ -66,7 +66,7 @@ bool SUSBoard::is_lose(const bgf::Player<char>& player) const {
 		return scores[0] < scores[1];
 	}
 	else if (player.get_symbol() == 'U') {
-		return scores[1] > scores[0];
+		return scores[1] < scores[0];
 	}
 	else {
 		return false;
@@ -100,10 +100,49 @@ std::vector<bgf::Move<char>> SUSBoard::get_valid_moves(char symbol) const {
 }
 
 
-double SUSBoard::evaluate(char symbol) const {
-	bgf::Player<char> probe("probe", symbol, bgf::PlayerType::HUMAN);
-	if (is_win(probe)) return std::numeric_limits<double>::infinity();
-	if (is_lose(probe)) return -std::numeric_limits<double>::infinity();
-	if (is_draw(probe)) return 0;
-	return (symbol == 'S') ? scores[0] - scores[1] : scores[1] - scores[0];
+std::unique_ptr<bgf::Board<char>> SUSBoard::clone() const {
+	return std::make_unique<SUSBoard>(*this);
+}
+
+
+std::array<int, 2> SUSBoard::get_scores() const {
+	return scores;
+}
+
+
+std::array<std::shared_ptr<bgf::Player<char>>, 2> SUSUI::setup_players() {
+	std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
+	char symbols[2] = { sym1, sym2 };
+
+	for (int i = 0; i < 2; i++) {
+		char sym = symbols[i];
+		std::string label = std::string("Player ") + sym;
+		std::string name = prompt_player_name(label);
+		bgf::PlayerType type = prompt_player_type(label);
+
+		if (type == bgf::PlayerType::AI) 
+			players[i] = std::make_shared<SUSMinimaxPlayer>(name, sym, 9, symbols[1 - i]);
+		else if (type == bgf::PlayerType::RANDOM)
+			players[i] = std::make_shared<bgf::RandomPlayer<char>>(name, sym);
+		else
+			players[i] = std::make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
+	}
+	return players;
+}
+
+
+double SUSMinimaxPlayer::evaluate(bgf::Board<char>& sim_board) const {
+	if (this->symbol == 'S') {
+		if (sim_board.is_win(*this)) return std::numeric_limits<double>::infinity();
+		if (sim_board.is_lose(*this)) return -std::numeric_limits<double>::infinity();
+		if (sim_board.is_draw(*this)) return 0;
+		auto scores = dynamic_cast<SUSBoard&>(sim_board).get_scores();
+		return scores[0] - scores[1];
+	} else {
+		if (sim_board.is_win(*this)) return std::numeric_limits<double>::infinity();
+		if (sim_board.is_lose(*this)) return -std::numeric_limits<double>::infinity();
+		if (sim_board.is_draw(*this)) return 0;
+		auto scores = dynamic_cast<SUSBoard&>(sim_board).get_scores();
+		return scores[1] - scores[0];
+	}
 }

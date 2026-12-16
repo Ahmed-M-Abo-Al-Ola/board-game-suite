@@ -8,11 +8,11 @@ class MinimaxPlayer : public bgf::Player<char> {
 private:
 	char opponent_symbol;
 	int max_depth;
-	PlacementBoard& sim_board;
-	double _minimax(int cur_depth = 1, bool is_maximizing = true, 
+	double _minimax(bgf::Board<char>& sim_board, int cur_depth = 1, bool is_maximizing = true,
 		double alpha = -std::numeric_limits<double>::infinity(), double beta = std::numeric_limits<double>::infinity());
 
 public:
-	MinimaxPlayer(PlacementBoard& sim_board, int max_depth, std::string name, char symbol, char opp_symbol);
+	MinimaxPlayer(std::string name, char symbol, int max_depth, char opp_symbol);
 	std::optional<bgf::Move<char>> choose_move() override;
+	virtual double evaluate(bgf::Board<char>& sim_board) const = 0;
 };
