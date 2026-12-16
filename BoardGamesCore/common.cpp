@@ -1,5 +1,4 @@
 #include "common.h"
-#include "minimax_player.h"
 #include <string>
 #include <vector>
 #include <array>
@@ -8,7 +7,7 @@
 
 
 int count_runs(const Grid& g, char sym, int len, int d) {
-	int total = 0, ROWS = g.size(), COLS = g[0].size();
+	int total = 0, ROWS = (int)g.size(), COLS = (int)g[0].size();
 	for (int r = 0; r < ROWS; r++) {
 		for (int c = 0; c < COLS; c++) {
 			bool all_match = true;
@@ -34,8 +33,8 @@ int count_runs(const Grid& g, char sym, int len) {
 }
 
 
-bool has_run(const Grid& g, char sym, int len) { 
-	return count_runs(g, sym, len) > 0; 
+bool has_run(const Grid& g, char sym, int len) {
+	return count_runs(g, sym, len) > 0;
 }
 
 
@@ -45,6 +44,15 @@ bool PlacementBoard::update_board(const bgf::Move<char>& move) {
 	if (!in_bounds(x, y) || board[x][y] != BLANK) return false;
 	board[x][y] = move.get_symbol();
 	n_moves++;
+	return true;
+}
+
+
+bool PlacementBoard::undo_move(const bgf::Move<char>& move) {
+	int x = move.get_x(), y = move.get_y();
+	if (!in_bounds(x, y) || move.get_symbol() == BLANK || move.get_symbol() == WALL || board[x][y] != move.get_symbol()) return false;
+	board[x][y] = BLANK;
+	n_moves--;
 	return true;
 }
 
@@ -73,10 +81,15 @@ void GridUI::discard_input() {
 }
 
 
+std::shared_ptr<bgf::Player<char>> GridUI::make_ai(const std::string&, char, char) const {
+	return nullptr;
+}
+
+
 std::array<std::shared_ptr<bgf::Player<char>>, 2> GridUI::setup_players() {
 	std::array<std::shared_ptr<bgf::Player<char>>, 2> players;
 	char symbols[2] = { sym1, sym2 };
-	
+
 	for (int i = 0; i < 2; i++) {
 		char sym = symbols[i];
 		std::string label = std::string("Player ") + sym;
@@ -84,6 +97,8 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> GridUI::setup_players() {
 		bgf::PlayerType type = prompt_player_type(label);
 
 		if (type == bgf::PlayerType::AI) {
+			players[i] = make_ai(name, sym, symbols[1 - i]);
+			if (players[i]) continue;
 			display_message("This game has no smart AI. Using a random player.");
 			type = bgf::PlayerType::RANDOM;
 		}

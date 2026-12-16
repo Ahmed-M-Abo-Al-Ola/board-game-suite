@@ -16,6 +16,6 @@ bool InfinityBoard::is_win(const bgf::Player<char>& player) const {
     return has_run(board, player.get_symbol(), 3);
 }
 
-bool InfinityBoard::is_draw(const bgf::Player<char>& player) const {
+bool InfinityBoard::is_draw(const bgf::Player<char>&) const {
     return false;
 }

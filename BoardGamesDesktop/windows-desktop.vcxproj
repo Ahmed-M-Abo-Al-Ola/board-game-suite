@@ -155,6 +155,8 @@
     <ClCompile Include="windows-desktop.cpp" />
     <ClCompile Include="..\BoardGamesCore\common.cpp" />
     <ClCompile Include="..\BoardGamesCore\minimax_player.cpp" />
+    <ClCompile Include="..\BoardGamesCore\sus.cpp" />
+    <ClCompile Include="..\BoardGamesCore\four_in_a_row.cpp" />
     <ClCompile Include="..\BoardGamesCore\misere.cpp" />
     <ClCompile Include="..\BoardGamesCore\diamond.cpp" />
     <ClCompile Include="..\BoardGamesCore\5x5.cpp" />

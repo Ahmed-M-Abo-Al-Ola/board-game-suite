@@ -1,5 +1,4 @@
 #pragma once
-#include "common.h"
 #include "minimax_player.h"
 
 class FiveByFiveBoard : public PlacementBoard {
@@ -10,7 +9,6 @@ private:
 public:
     FiveByFiveBoard();
 
-    bool undo_move(const bgf::Move<char>& move) override;
     bool is_win(const bgf::Player<char>& player) const override;
     bool is_lose(const bgf::Player<char>& player) const override;
     bool is_draw(const bgf::Player<char>& player) const override;
@@ -19,17 +17,18 @@ public:
 
 class FiveByFiveAI : public MinimaxPlayer {
 private:
-    char opponent;
+    static const int AI_DEPTH = 3;
 
 public:
-    FiveByFiveAI(std::string name, char symbol, char opponent, int depth);
+    FiveByFiveAI(std::string name, char symbol, char opp_symbol);
 
     double evaluate(bgf::Board<char>& sim_board) const override;
 };
 
 class FiveByFiveUI : public GridUI {
+protected:
+    std::shared_ptr<bgf::Player<char>> make_ai(const std::string& name, char symbol, char opponent) const override;
+
 public:
     FiveByFiveUI();
-
-    std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
 };

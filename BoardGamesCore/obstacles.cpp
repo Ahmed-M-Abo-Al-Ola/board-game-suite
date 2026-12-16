@@ -1,10 +1,4 @@
 #include "obstacles.h"
-#include "common.h"
-#include <random>
-
-namespace {
-const int AI_DEPTH = 2;
-}
 
 ObstaclesBoard::ObstaclesBoard() : PlacementBoard(6, 6), n_blank(6 * 6) {}
 
@@ -21,7 +15,7 @@ bool ObstaclesBoard::update_board(const bgf::Move<char>& move) {
 			int random_y = dist(gen);
 
 			if (board[random_x][random_y] == BLANK) {
-				board[random_x][random_y] = '#';
+				board[random_x][random_y] = WALL;
 				obstacles++;
 				n_blank--;
 			}
@@ -32,11 +26,7 @@ bool ObstaclesBoard::update_board(const bgf::Move<char>& move) {
 }
 
 bool ObstaclesBoard::undo_move(const bgf::Move<char>& move) {
-	int x = move.get_x();
-	int y = move.get_y();
-	if (!in_bounds(x, y) || board[x][y] == BLANK) return false;
-	board[x][y] = BLANK;
-	n_moves--;
+	if (!PlacementBoard::undo_move(move)) return false;
 	n_blank++;
 	return true;
 }
@@ -59,7 +49,11 @@ bool ObstaclesBoard::is_draw(const bgf::Player<char>& player) const {
 double ObstaclesAI::evaluate(bgf::Board<char>& sim_board) const {
 	const Grid& g = sim_board.get_board_matrix();
 	if (has_run(g, symbol, 4)) return 1000;
-	if (has_run(g, opponent, 4)) return -1000;
-	return count_runs(g, symbol, 3) - count_runs(g, opponent, 3)
-		+ count_runs(g, symbol, 2) - count_runs(g, opponent, 2);
+	if (has_run(g, opponent.get_symbol(), 4)) return -1000;
+	return count_runs(g, symbol, 3) - count_runs(g, opponent.get_symbol(), 3)
+		+ count_runs(g, symbol, 2) - count_runs(g, opponent.get_symbol(), 2);
+}
+
+std::shared_ptr<bgf::Player<char>> ObstaclesUI::make_ai(const std::string& name, char symbol, char opponent) const {
+	return std::make_shared<ObstaclesAI>(name, symbol, opponent);
 }

@@ -1,5 +1,4 @@
 #pragma once
-#include "common.h"
 #include "minimax_player.h"
 
 
@@ -14,22 +13,25 @@ public:
 	bool is_win(const bgf::Player<char>& player) const override;
 	bool is_lose(const bgf::Player<char>& player) const override;
 	bool is_draw(const bgf::Player<char>& player) const override;
-	bool game_is_over(const bgf::Player<char>& player) const override;
 	bool undo_move(const bgf::Move<char>& move) override;
+	std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 	std::unique_ptr<bgf::Board<char>> clone() const override;
 };
 
 
 class FourInARowUI : public GridUI {
+protected:
+	std::shared_ptr<bgf::Player<char>> make_ai(const std::string& name, char symbol, char opponent) const override;
+
 public:
-	FourInARowUI(char sym1, char sym2) : GridUI(sym1, sym2) {}
+	FourInARowUI() : GridUI('X', 'O') {}
 	std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
-	std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
 };
 
 
 class FourInARowMinimaxPlayer : public MinimaxPlayer {
 private:
+	static const int AI_DEPTH = 6;
 	static constexpr std::array<int, 81> WINDOW_SCORES = []() constexpr {
 		std::array<int, 81> table = {};
 		for (int code = 0; code < 81; code++) {
@@ -60,6 +62,6 @@ private:
 	};
 
 public:
-	FourInARowMinimaxPlayer(std::string name, char symbol, int max_depth, char opp_symbol) : MinimaxPlayer(name, symbol, max_depth, opp_symbol) {}
+	FourInARowMinimaxPlayer(std::string name, char symbol, char opp_symbol) : MinimaxPlayer(name, symbol, AI_DEPTH, opp_symbol) {}
 	double evaluate(bgf::Board<char>& sim_board) const override;
 };

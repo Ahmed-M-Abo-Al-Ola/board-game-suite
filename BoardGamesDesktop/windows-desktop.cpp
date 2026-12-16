@@ -129,7 +129,7 @@ PlayerPtr make_player(int side) {
 	char opp = g.symbols[1 - side];
 	bgf::PlayerType type = chosen_type(side);
 	std::string name = player_name(type, sym);
-	if (type == bgf::PlayerType::AI) return g.make_ai(name, side, sym, opp);
+	if (type == bgf::PlayerType::AI) return g.make_ai(name, sym, opp);
 	if (type == bgf::PlayerType::RANDOM) return std::make_shared<bgf::RandomPlayer<char>>(name, sym);
 	return std::make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
 }

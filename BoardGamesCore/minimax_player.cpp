@@ -4,12 +4,11 @@
 
 
 MinimaxPlayer::MinimaxPlayer(std::string name, char symbol, int max_depth, char opp_symbol) :
-	bgf::Player<char>(name, symbol, bgf::PlayerType::AI), max_depth(max_depth), opponent_symbol(opp_symbol) {}
+	bgf::Player<char>(name, symbol, bgf::PlayerType::AI), max_depth(max_depth), opponent("opponent", opp_symbol, bgf::PlayerType::HUMAN) {}
 
 
 double MinimaxPlayer::_minimax(bgf::Board<char>& sim_board, int cur_depth, bool is_maximizing, double alpha, double beta) {
-	bgf::Player<char> opp_probe("oop", opponent_symbol, bgf::PlayerType::HUMAN);
-	if (cur_depth >= max_depth || sim_board.game_is_over(*this) || sim_board.game_is_over(opp_probe))
+	if (cur_depth >= max_depth || sim_board.game_is_over(*this) || sim_board.game_is_over(opponent))
 		return evaluate(sim_board);
 
 	if (is_maximizing) {
@@ -27,7 +26,7 @@ double MinimaxPlayer::_minimax(bgf::Board<char>& sim_board, int cur_depth, bool 
 	}
 	else {
 		double best_score = std::numeric_limits<double>::infinity();
-		for (const auto& move : sim_board.get_valid_moves(opponent_symbol)) {
+		for (const auto& move : sim_board.get_valid_moves(opponent.get_symbol())) {
 			sim_board.update_board(move);
 			best_score = std::min(best_score, _minimax(sim_board, cur_depth + 1, true, alpha, beta));
 

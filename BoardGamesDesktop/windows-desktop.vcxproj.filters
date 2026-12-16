@@ -44,6 +44,12 @@
     <ClCompile Include="..\BoardGamesCore\minimax_player.cpp">
       <Filter>Core Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\sus.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\four_in_a_row.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\BoardGamesCore\misere.cpp">
       <Filter>Core Files</Filter>
     </ClCompile>

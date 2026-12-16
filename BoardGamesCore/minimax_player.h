@@ -6,10 +6,12 @@
 
 class MinimaxPlayer : public bgf::Player<char> {
 private:
-	char opponent_symbol;
 	int max_depth;
 	double _minimax(bgf::Board<char>& sim_board, int cur_depth = 1, bool is_maximizing = true,
 		double alpha = -std::numeric_limits<double>::infinity(), double beta = std::numeric_limits<double>::infinity());
+
+protected:
+	bgf::Player<char> opponent;
 
 public:
 	MinimaxPlayer(std::string name, char symbol, int max_depth, char opp_symbol);

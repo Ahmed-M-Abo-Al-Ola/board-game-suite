@@ -15,7 +15,7 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="BoardGame_Framework.h">
+    <ClInclude Include="..\BoardGamesCore\BoardGame_Framework.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
