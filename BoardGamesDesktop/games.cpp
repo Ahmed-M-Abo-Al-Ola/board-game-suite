@@ -77,6 +77,9 @@ std::vector<GameInfo> make_games() {
 	four.symbols = { 'X', 'O' };
 	four.input = Input::FROM_TO;
 	four.make_board = board_of<FourByFourBoard>();
+	four.make_ai = [](const std::string& name, int, char sym, char opp) {
+		return std::make_shared<FourByFourAI>(name, sym, opp, 4);
+	};
 	list.push_back(four);
 
 	GameInfo pyramid;
