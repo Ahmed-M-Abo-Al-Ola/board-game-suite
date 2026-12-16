@@ -1,6 +1,31 @@
 #include "four_in_a_row.h"
 
 
+bool FourInARowBoard::_is_full_col(int x) const {
+	for (int y = 0; y < 6; y++)
+		if (board[x][y] == BLANK)
+			return false;
+	return true;
+}
+
+
+int FourInARowBoard::_get_y_from_x(int x) const {
+	for (int y = 5; y >= 0; y--)
+		if (board[x][y] == BLANK)
+			return y;
+	return -1;
+}
+
+
+bool FourInARowBoard::update_board(const bgf::Move<char>& move) {
+	int x = move.get_x();
+	if (x >= 7 || x < 0 || _is_full_col(x)) return false;
+	board[x][_get_y_from_x(x)] = move.get_symbol();
+	n_moves++;
+	return true;
+}
+
+
 bool FourInARowBoard::is_win(const bgf::Player<char>& player) const {
 	return has_run(board, player.get_symbol(), 4);
 }
