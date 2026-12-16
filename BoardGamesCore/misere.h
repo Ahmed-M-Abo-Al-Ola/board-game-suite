@@ -1,5 +1,4 @@
 #pragma once
-#include "common.h"
 #include "minimax_player.h"
 
 class MisereBoard : public PlacementBoard {
@@ -22,10 +21,11 @@ public:
 
 class MisereMinimaxPlayer : public MinimaxPlayer {
 private:
-	char opp_symbol;
+	static const int AI_DEPTH = 10;
+	bgf::Player<char> opponent;
 
 public:
 	MisereMinimaxPlayer(std::string name, char symbol, char opp_symbol)
-		: MinimaxPlayer(name, symbol, 10, opp_symbol), opp_symbol(opp_symbol) {}
+		: MinimaxPlayer(name, symbol, AI_DEPTH, opp_symbol), opponent("opponent", opp_symbol, bgf::PlayerType::HUMAN) {}
 	double evaluate(bgf::Board<char>& sim_board) const override;
 };

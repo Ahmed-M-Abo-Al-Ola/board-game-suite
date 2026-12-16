@@ -1,11 +1,9 @@
 #pragma once
-#include "common.h"
 #include "minimax_player.h"
-
-const char WALL = '#';
 
 class DiamondBoard : public PlacementBoard {
 public:
+	static const char WALL = '#';
 	DiamondBoard();
 	bool is_win(const bgf::Player<char>& player) const override;
 	bool is_draw(const bgf::Player<char>& player) const override;
@@ -23,11 +21,12 @@ public:
 
 class DiamondMinimaxPlayer : public MinimaxPlayer {
 private:
-	char opp_symbol;
-	double line_score(const Grid& g, char sym) const;
+	static const int AI_DEPTH = 6;
+	bgf::Player<char> opponent;
+	static double line_score(const Grid& g, char sym);
 
 public:
 	DiamondMinimaxPlayer(std::string name, char symbol, char opp_symbol)
-		: MinimaxPlayer(name, symbol, 6, opp_symbol), opp_symbol(opp_symbol) {}
+		: MinimaxPlayer(name, symbol, AI_DEPTH, opp_symbol), opponent("opponent", opp_symbol, bgf::PlayerType::HUMAN) {}
 	double evaluate(bgf::Board<char>& sim_board) const override;
 };

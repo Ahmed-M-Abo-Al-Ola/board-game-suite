@@ -9,6 +9,9 @@
       <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
       <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
     </Filter>
+    <Filter Include="Core Files">
+      <UniqueIdentifier>{2D6F1B9A-7C3E-4E8B-9A51-3F0C6D2E8B47}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Resource Files">
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
@@ -24,7 +27,7 @@
     <ClInclude Include="Resource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="XO_Game.h">
+    <ClInclude Include="games.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="windows-desktop.h">
@@ -32,8 +35,41 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="XO_Game.cpp">
+    <ClCompile Include="games.cpp">
       <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\common.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\minimax_player.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\misere.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\diamond.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\5x5.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\word.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\infinity.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\memory.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\4x4.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\pyramid.cpp">
+      <Filter>Core Files</Filter>
+    </ClCompile>
+    <ClCompile Include="..\BoardGamesCore\obstacles.cpp">
+      <Filter>Core Files</Filter>
     </ClCompile>
     <ClCompile Include="windows-desktop.cpp">
       <Filter>Source Files</Filter>
@@ -43,6 +79,11 @@
     <ResourceCompile Include="windows-desktop.rc">
       <Filter>Resource Files</Filter>
     </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CopyFileToFolders Include="dic.txt">
+      <Filter>Resource Files</Filter>
+    </CopyFileToFolders>
   </ItemGroup>
   <ItemGroup>
     <Image Include="small.ico">

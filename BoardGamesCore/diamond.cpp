@@ -1,12 +1,12 @@
 #include "diamond.h"
 #include <cstdlib>
-#include <limits>
 
 
 DiamondBoard::DiamondBoard() : PlacementBoard(5, 5) {
+	int mid = rows / 2;
 	for (int r = 0; r < rows; r++)
 		for (int c = 0; c < columns; c++)
-			if (std::abs(r - 2) + std::abs(c - 2) > 2) board[r][c] = WALL;
+			if (std::abs(r - mid) + std::abs(c - mid) > mid) board[r][c] = WALL;
 }
 
 
@@ -27,7 +27,8 @@ bool DiamondBoard::is_draw(const bgf::Player<char>& player) const {
 
 bool DiamondBoard::undo_move(const bgf::Move<char>& move) {
 	int x = move.get_x(), y = move.get_y();
-	if (!in_bounds(x, y) || board[x][y] != move.get_symbol()) return false;
+	char sym = move.get_symbol();
+	if (!in_bounds(x, y) || sym == BLANK || sym == WALL || board[x][y] != sym) return false;
 	board[x][y] = BLANK;
 	n_moves--;
 	return true;
@@ -60,17 +61,18 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> DiamondUI::setup_players() {
 }
 
 
-double DiamondMinimaxPlayer::line_score(const Grid& g, char sym) const {
+double DiamondMinimaxPlayer::line_score(const Grid& g, char sym) {
 	double score = 0;
+	int rows = (int)g.size(), cols = (int)g[0].size();
 	for (int len = 3; len <= 4; len++) {
 		for (int d = 0; d < 4; d++) {
-			for (int r = 0; r < 5; r++) {
-				for (int c = 0; c < 5; c++) {
+			for (int r = 0; r < rows; r++) {
+				for (int c = 0; c < cols; c++) {
 					int mine = 0;
 					bool open = true;
 					for (int k = 0; k < len && open; k++) {
 						int rr = r + DIRS[d][0] * k, cc = c + DIRS[d][1] * k;
-						if (rr < 0 || rr >= 5 || cc < 0 || cc >= 5) open = false;
+						if (rr < 0 || rr >= rows || cc < 0 || cc >= cols) open = false;
 						else if (g[rr][cc] == sym) mine++;
 						else if (g[rr][cc] != BLANK) open = false;
 					}
@@ -84,10 +86,10 @@ double DiamondMinimaxPlayer::line_score(const Grid& g, char sym) const {
 
 
 double DiamondMinimaxPlayer::evaluate(bgf::Board<char>& sim_board) const {
-	bgf::Player<char> opponent("opponent", opp_symbol, bgf::PlayerType::HUMAN);
-	if (sim_board.is_win(*this)) return std::numeric_limits<double>::infinity();
-	if (sim_board.is_win(opponent)) return -std::numeric_limits<double>::infinity();
+	double end_score = 100000 - sim_board.get_n_moves();
+	if (sim_board.is_win(*this)) return end_score;
+	if (sim_board.is_win(opponent)) return -end_score;
 	if (sim_board.is_draw(*this)) return 0;
 	const Grid& g = sim_board.get_board_matrix();
-	return line_score(g, symbol) - line_score(g, opp_symbol);
+	return line_score(g, symbol) - line_score(g, opponent.get_symbol());
 }

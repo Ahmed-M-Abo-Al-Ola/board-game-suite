@@ -1,11 +1,10 @@
 #include "misere.h"
-#include <limits>
 
 
 MisereBoard::MisereBoard() : PlacementBoard(3, 3) {}
 
 
-bool MisereBoard::is_win(const bgf::Player<char>& player) const {
+bool MisereBoard::is_win(const bgf::Player<char>&) const {
 	return false;
 }
 
@@ -22,7 +21,7 @@ bool MisereBoard::is_draw(const bgf::Player<char>& player) const {
 
 bool MisereBoard::undo_move(const bgf::Move<char>& move) {
 	int x = move.get_x(), y = move.get_y();
-	if (!in_bounds(x, y) || board[x][y] != move.get_symbol()) return false;
+	if (!in_bounds(x, y) || move.get_symbol() == BLANK || board[x][y] != move.get_symbol()) return false;
 	board[x][y] = BLANK;
 	n_moves--;
 	return true;
@@ -56,8 +55,8 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> MisereUI::setup_players() {
 
 
 double MisereMinimaxPlayer::evaluate(bgf::Board<char>& sim_board) const {
-	bgf::Player<char> opponent("opponent", opp_symbol, bgf::PlayerType::HUMAN);
-	if (sim_board.is_lose(*this)) return -std::numeric_limits<double>::infinity();
-	if (sim_board.is_lose(opponent)) return std::numeric_limits<double>::infinity();
+	double end_score = 100000 - sim_board.get_n_moves();
+	if (sim_board.is_lose(*this)) return -end_score;
+	if (sim_board.is_lose(opponent)) return end_score;
 	return 0;
 }
