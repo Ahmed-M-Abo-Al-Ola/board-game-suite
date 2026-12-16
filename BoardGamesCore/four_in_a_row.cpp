@@ -100,7 +100,54 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> FourInARowUI::setup_players() 
 
 
 double FourInARowMinimaxPlayer::evaluate(bgf::Board<char>& sim_board) const {
-	if (sim_board.is_win(*this)) return std::numeric_limits<double>::infinity();
-	if (sim_board.is_lose(*this)) return -std::numeric_limits<double>::infinity();
-	return 0;
+	uint8_t char_map[256];
+	std::fill(std::begin(char_map), std::end(char_map), 2);
+	char_map[static_cast<uint8_t>(BLANK)] = 0;
+	char_map[static_cast<uint8_t>(this->symbol)] = 1;
+
+	uint8_t b[6][7];
+	double score = 0;
+
+	for (int r = 0; r < 6; r++) {
+		for (int c = 0; c < 7; c++) {
+			uint8_t val = char_map[static_cast<uint8_t>(sim_board.get_cell(r, c))];
+			b[r][c] = val;
+			if (val == 1) score += HEAT_MAP[r][c] * 2;
+			else if (val == 2) score -= HEAT_MAP[r][c] * 2;
+		}
+	}
+
+	// Horizontal
+	for (int r = 0; r < 6; ++r) {
+		for (int c = 0; c < 4; ++c) {
+			int code = b[r][c] + 3 * b[r][c + 1] + 9 * b[r][c + 2] + 27 * b[r][c + 3];
+			score += WINDOW_SCORES[code];
+		}
+	}
+
+	// Vertical
+	for (int r = 0; r < 3; ++r) {
+		for (int c = 0; c < 7; ++c) {
+			int code = b[r][c] + 3 * b[r + 1][c] + 9 * b[r + 2][c] + 27 * b[r + 3][c];
+			score += WINDOW_SCORES[code];
+		}
+	}
+
+	// Positive diagonal
+	for (int r = 0; r < 3; ++r) {
+		for (int c = 0; c < 4; ++c) {
+			int code = b[r][c] + 3 * b[r + 1][c + 1] + 9 * b[r + 2][c + 2] + 27 * b[r + 3][c + 3];
+			score += WINDOW_SCORES[code];
+		}
+	}
+
+	// Negative diagonal
+	for (int r = 3; r < 6; ++r) {
+		for (int c = 0; c < 4; ++c) {
+			int code = b[r][c] + 3 * b[r - 1][c + 1] + 9 * b[r - 2][c + 2] + 27 * b[r - 3][c + 3];
+			score += WINDOW_SCORES[code];
+		}
+	}
+
+	return score;
 }
