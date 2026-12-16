@@ -27,6 +27,8 @@
     <ClInclude Include="memory.h" />
     <ClInclude Include="minimax_player.h" />
     <ClInclude Include="word.h" />
+    <ClInclude Include="misere.h" />
+    <ClInclude Include="diamond.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="4x4.cpp" />
@@ -36,6 +38,8 @@
     <ClCompile Include="memory.cpp" />
     <ClCompile Include="minimax_player.cpp" />
     <ClCompile Include="word.cpp" />
+    <ClCompile Include="misere.cpp" />
+    <ClCompile Include="diamond.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
