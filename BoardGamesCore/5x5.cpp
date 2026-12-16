@@ -1,4 +1,4 @@
-#include "five_by_five.h"
+#include "5x5.h"
 
 namespace {
 const int AI_DEPTH = 3;  
