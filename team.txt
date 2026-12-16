@@ -13,7 +13,7 @@ FILES2:        infinity.h, infinity.cpp, memory.h, memory.cpp, common.h, common.
 
 ID3:           20250885
 NAME3:         Moaaz Abdelmonem Eid Hanafy
-FILES3:        infinity.h, infinity.cpp, memory.h, memory.cpp, common.cpp, TEAM.txt
+FILES3:        misere.h, misere.cpp, diamond.h, diamond.cpp, infinity.h, infinity.cpp, memory.h, memory.cpp
 
 ID4:           20260963
 NAME4:         Mohamed Nasser Rady Ali

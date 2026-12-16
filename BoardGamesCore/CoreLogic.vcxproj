@@ -19,19 +19,27 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="4x4.h" />
+    <ClInclude Include="5x5.h" />
     <ClInclude Include="BoardGame_Framework.h" />
     <ClInclude Include="common.h" />
     <ClInclude Include="infinity.h" />
     <ClInclude Include="memory.h" />
     <ClInclude Include="minimax_player.h" />
-    <ClInclude Include="obstacles.h" />
+    <ClInclude Include="word.h" />
+    <ClInclude Include="misere.h" />
+    <ClInclude Include="diamond.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="4x4.cpp" />
+    <ClCompile Include="5x5.cpp" />
     <ClCompile Include="common.cpp" />
     <ClCompile Include="infinity.cpp" />
     <ClCompile Include="memory.cpp" />
     <ClCompile Include="minimax_player.cpp" />
-    <ClCompile Include="obstacles.cpp" />
+    <ClCompile Include="word.cpp" />
+    <ClCompile Include="misere.cpp" />
+    <ClCompile Include="diamond.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
