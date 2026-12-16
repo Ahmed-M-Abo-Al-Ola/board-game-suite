@@ -1,5 +1,6 @@
 #pragma once
 #include "common.h"
+#include "minimax_player.h"
 
 
 class FourInARowBoard : public PlacementBoard {
@@ -24,4 +25,11 @@ public:
 	FourInARowUI(char sym1, char sym2) : GridUI(sym1, sym2) {}
 	std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 	//std::array<std::shared_ptr<bgf::Player<char>>, 2> setup_players() override;
+};
+
+
+class FourInARowMinimaxPlayer : public MinimaxPlayer {
+public:
+	FourInARowMinimaxPlayer(std::string name, char symbol, int max_depth, char opp_symbol) : MinimaxPlayer(name, symbol, max_depth, opp_symbol) {}
+	double evaluate(bgf::Board<char>& sim_board) const override;
 };

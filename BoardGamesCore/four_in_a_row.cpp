@@ -76,3 +76,10 @@ std::optional<bgf::Move<char>> FourInARowUI::get_human_move(const bgf::Player<ch
 	std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 	return bgf::Move<char>(0, y, player.get_symbol());
 }
+
+
+double FourInARowMinimaxPlayer::evaluate(bgf::Board<char>& sim_board) const {
+	if (sim_board.is_win(*this)) return std::numeric_limits<double>::infinity();
+	if (sim_board.is_lose(*this)) return -std::numeric_limits<double>::infinity();
+	return 0;
+}
